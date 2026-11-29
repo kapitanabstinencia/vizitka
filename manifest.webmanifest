@@ -1,0 +1,17 @@
+{
+  "name": "Kapitán Abstinencia",
+  "short_name": "Kapitán",
+  "description": "Online výzva Kapitána Abstinencia: lekcie, denník a úlohy v mobile.",
+  "lang": "sk",
+  "id": "/moja-vyzva.html",
+  "start_url": "/moja-vyzva.html?zdroj=appka",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0A0B0D",
+  "theme_color": "#0A0B0D",
+  "icons": [
+    { "src": "/obrazky/ikonka-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/obrazky/ikonka-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/obrazky/ikonka-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

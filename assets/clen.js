@@ -2,8 +2,12 @@
 var CLEN = (function () {
   var API = 'https://asguqfkmidmebwnitkdl.supabase.co', KEY = 'sb_publishable_63OW-uNoThhcVRXfaFuG2g_Wz9RAQsI', ULOZENE = 'ka_relacia';
 
-  function nacitaj() { try { return JSON.parse(localStorage.getItem(ULOZENE)); } catch (e) { return null; } }
-  function uloz(r) { try { if (r) localStorage.setItem(ULOZENE, JSON.stringify(r)); else localStorage.removeItem(ULOZENE); } catch (e) {} }
+  // Prihlásenie sa drží aj v cookie: iPhone ho pri „Pridať na plochu“ skopíruje zo Safari do appky
+  // (v cookie je len obnovovací kľúč, prístupový sa z neho vyžiada nový)
+  function zCookie() { var m = document.cookie.match(/(?:^|; )ka_obnova=([^;]*)/); return m && m[1] ? { token: null, obnova: decodeURIComponent(m[1]), do: 0 } : null; }
+  function doCookie(r) { document.cookie = 'ka_obnova=' + (r && r.obnova ? encodeURIComponent(r.obnova) + '; max-age=31536000' : '; max-age=0') + '; path=/; secure; samesite=strict'; }
+  function nacitaj() { var r = null; try { r = JSON.parse(localStorage.getItem(ULOZENE)); } catch (e) {} return r || zCookie(); }
+  function uloz(r) { try { if (r) localStorage.setItem(ULOZENE, JSON.stringify(r)); else localStorage.removeItem(ULOZENE); } catch (e) {} doCookie(r); }
   function volaj(cesta, nastavenia, token) {
     var h = { apikey: KEY, 'Content-Type': 'application/json' };
     if (token) h.Authorization = 'Bearer ' + token;
@@ -29,7 +33,7 @@ var CLEN = (function () {
     relacia: function () {
       var r = nacitaj();
       if (!r) return Promise.resolve(null);
-      if (Date.now() < r.do - 60000) return Promise.resolve(r);
+      if (Date.now() < r.do - 60000) { if (!zCookie()) doCookie(r); return Promise.resolve(r); }
       return volaj('/auth/v1/token?grant_type=refresh_token', { method: 'POST', body: JSON.stringify({ refresh_token: r.obnova }) })
         .then(function (o) {
           if (o.status >= 400 && o.status < 500) { uloz(null); return null; }
