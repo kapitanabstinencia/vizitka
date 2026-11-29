@@ -53,7 +53,7 @@
     $('#weeks').innerHTML = WEEKS.map(function (w, i) {
       var n = i + 1, hot = S.tasks[n] && S.tasks[n].hotove, cls = hot ? 'done' : n === curWeek ? 'now' : n < curWeek ? 'caka' : 'locked';
       return '<button type="button" class="wkb ' + cls + '" data-wk="' + n + '" aria-pressed="' + (n === S.viewWeek) + '"' + (n > curWeek ? ' aria-disabled="true"' : '') + ' title="' + esc(w.t) + '">' +
-        '<b>' + (n < 13 ? n : '★') + '</b><small>' + (hot ? 'hotovo' : n === curWeek ? 'teraz' : n < curWeek ? 'nehotovo' : '🔒 ' + fmt(dateOfDay((n - 1) * 7 + 1))) + '</small></button>';
+        '<b>' + (n < 13 ? n : '★') + '</b><small>' + (hot ? 'dokončené' : n === curWeek ? 'teraz' : n < curWeek ? 'nedokončené' : '🔒 ' + fmt(dateOfDay((n - 1) * 7 + 1))) + '</small></button>';
     }).join('');
     $$('.wkb').forEach(function (b) {
       b.onclick = function () {
