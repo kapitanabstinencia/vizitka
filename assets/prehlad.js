@@ -188,6 +188,7 @@
     if (!r) { hlaska('Prihlás sa', 'Prehľad je len pre Kapitána.'); return; }
     return CLEN.db('rpc/admin_prehlad', { method: 'POST', body: '{}' }).then(function (data) {
       $('#obsah').hidden = false; priprav(data);
+      CLEN.pouzivatel(r).then(function (u) { CLEN.zapamataj(u.email, true); CLEN.prepinac('prehlad'); }).catch(function () {});
       window.addEventListener('hashchange', prepniTab);
       prepniTab();
     });

@@ -7,7 +7,16 @@ var CLEN = (function () {
   function zCookie() { var m = document.cookie.match(/(?:^|; )ka_obnova=([^;]*)/); return m && m[1] ? { token: null, obnova: decodeURIComponent(m[1]), do: 0 } : null; }
   function doCookie(r) { document.cookie = 'ka_obnova=' + (r && r.obnova ? encodeURIComponent(r.obnova) + '; max-age=31536000' : '; max-age=0') + '; path=/; secure; samesite=strict'; }
   function nacitaj() { var r = null; try { r = JSON.parse(localStorage.getItem(ULOZENE)); } catch (e) {} return r || zCookie(); }
-  function uloz(r) { try { if (r) localStorage.setItem(ULOZENE, JSON.stringify(r)); else localStorage.removeItem(ULOZENE); } catch (e) {} doCookie(r); }
+  // Kapitán môže mať v jednom zariadení uložené dva účty (admin a člen) a prepínať medzi nimi bez e-mailu
+  function citaj(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
+  function pis(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function ucty() { return citaj('ka_ucty') || {}; }
+  function uloz(r) {
+    try { if (r) localStorage.setItem(ULOZENE, JSON.stringify(r)); else localStorage.removeItem(ULOZENE); } catch (e) {}
+    doCookie(r);
+    var akt = citaj('ka_aktivny'), u = ucty();
+    if (akt && u[akt]) { if (r) u[akt].r = r; else { delete u[akt]; pis('ka_aktivny', null); } pis('ka_ucty', u); }
+  }
   function volaj(cesta, nastavenia, token) {
     var h = { apikey: KEY, 'Content-Type': 'application/json' };
     if (token) h.Authorization = 'Bearer ' + token;
@@ -22,7 +31,8 @@ var CLEN = (function () {
       var p = new URLSearchParams(location.hash.slice(1));
       if (!p.get('access_token') && !p.get('error')) return '';
       history.replaceState(null, '', location.pathname + location.search);
-      if (p.get('access_token')) { uloz(relaciaZo({ access_token: p.get('access_token'), refresh_token: p.get('refresh_token'), expires_in: p.get('expires_in') })); this.zEmailu = true; return ''; }
+      // nový účet z odkazu neprepíše uložený druhý účet
+      if (p.get('access_token')) { pis('ka_aktivny', null); uloz(relaciaZo({ access_token: p.get('access_token'), refresh_token: p.get('refresh_token'), expires_in: p.get('expires_in') })); this.zEmailu = true; return ''; }
       return p.get('error_code') || p.get('error');
     },
     // Rovnaká odpoveď pre pozvaných aj nepozvaných, web neprezradí, kto je člen
@@ -100,8 +110,36 @@ var CLEN = (function () {
     },
     pouzivatel: function (r) { return volaj('/auth/v1/user', {}, r.token).then(function (o) { if (!o.ok) throw new Error('user'); return o.json(); }); },
     odhlas: function () {
-      var r = nacitaj(); uloz(null);
+      var r = nacitaj(); uloz(null); pis('ka_ucty', null); pis('ka_aktivny', null);
       return r ? volaj('/auth/v1/logout', { method: 'POST' }, r.token).catch(function () {}) : Promise.resolve();
+    },
+    // Zapamätá práve prihlásený účet, aby sa naň dalo neskôr prepnúť
+    zapamataj: function (email, admin) {
+      var u = ucty(), r = nacitaj();
+      if (!email || !r) return;
+      u[email] = { r: r, admin: !!admin }; pis('ka_ucty', u); pis('ka_aktivny', email);
+    },
+    // Prepínač Admin ⇄ Člen v menu; ukáže sa len zariadeniu, kde je uložený Kapitánov účet
+    prepinac: function (kde) {
+      var nav = document.getElementById('nav'), von = document.getElementById('odhlas');
+      if (!nav || !von) return;
+      var u = ucty(), akt = citaj('ka_aktivny'), druhy = null, maAdmina = false;
+      Object.keys(u).forEach(function (e) {
+        if (u[e].admin) maAdmina = true;
+        if (e !== akt && (kde === 'prehlad' ? !u[e].admin : u[e].admin)) druhy = e;
+      });
+      if (!maAdmina) return;
+      var a = document.createElement('a');
+      a.href = '#'; a.id = 'prepni';
+      a.textContent = kde === 'prehlad' ? '👤 Prepnúť na člena' : '👑 Prepnúť na admina';
+      a.onclick = function (e) {
+        e.preventDefault();
+        if (!druhy) { location.href = 'clenska.html?pridat=1'; return; }
+        var ciel = u[druhy];
+        pis('ka_aktivny', druhy); uloz(ciel.r);
+        location.href = ciel.admin ? 'prehlad.html' : 'moja-vyzva.html';
+      };
+      von.parentNode.insertBefore(a, von);
     }
   };
 })();
@@ -152,9 +190,16 @@ var CLEN = (function () {
 
   var chyba = CLEN.zOdkazu();
   if (chyba) { formular(chyba === 'otp_expired' ? 'Tento odkaz už neplatí. Zadaj e-mail a príde ti nový.' : 'Prihlásenie sa nepodarilo. Zadaj e-mail a skús to znova.'); return; }
+  // Kapitán pridáva druhý (členský) účet: formulár bez odhlásenia, Kapitánov účet ostane uložený
+  if (!CLEN.zEmailu && /[?&]pridat=1/.test(location.search)) {
+    formular();
+    karta.querySelector('.nt').textContent = 'Prihlás sa členským účtom. Kapitánov účet ostane uložený a prepneš sa naň jedným ťuknutím.';
+    return;
+  }
   CLEN.relacia().then(function (r) {
     if (!r) { formular(); return; }
     return Promise.all([CLEN.pouzivatel(r), CLEN.jeAdmin()]).then(function (x) {
+      CLEN.zapamataj(x[0].email, x[1]);
       // Hneď po kliknutí na odkaz v e-maile ide Kapitán rovno do prehľadu a člen do výzvy
       if (CLEN.zEmailu) { location.replace(x[1] ? 'prehlad.html' : 'moja-vyzva.html'); return; }
       prihlaseny(x[0].email, x[1]);

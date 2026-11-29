@@ -363,6 +363,7 @@
   function nacitaj(r) {
     return Promise.all([CLEN.pouzivatel(r), CLEN.db('rpc/zacni_vyzvu', { method: 'POST', body: '{}' }), CLEN.db('zapisky?select=den,text,vdacnosti,hodnotenie,odpoved'), CLEN.db('ulohy?select=tyzden,odpovede,hotove'), CLEN.db('clenovia?select=prezyvka')]).then(function (x) {
       S.id = x[0].id;
+      CLEN.zapamataj(x[0].email, false); CLEN.prepinac('vyzva');
       var z = x[1].split('-');
       ZACIATOK = new Date(+z[0], +z[1] - 1, +z[2]);
       var dnes = new Date();
