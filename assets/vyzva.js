@@ -50,7 +50,9 @@
   function chyba() { toast('Nepodarilo sa to uložiť. Skontroluj pripojenie a skús to znova.'); }
 
   function renderWeeks() {
-    $('#weeks').innerHTML = WEEKS.map(function (w, i) {
+    // Pás týždňov ostane posunutý tam, kde ho mal člen; na aktuálny týždeň sa posunie len pri prvom načítaní
+    var pas = $('#weeks'), prvy = !pas.children.length, stare = pas.scrollLeft;
+    pas.innerHTML = WEEKS.map(function (w, i) {
       var n = i + 1, hot = S.tasks[n] && S.tasks[n].hotove, cls = hot ? 'done' : n === curWeek ? 'now' : n < curWeek ? 'caka' : 'locked';
       return '<button type="button" class="wkb ' + cls + '" data-wk="' + n + '" aria-pressed="' + (n === S.viewWeek) + '"' + (n > curWeek ? ' aria-disabled="true"' : '') + ' title="' + esc(w.t) + '">' +
         '<b>' + (n < 13 ? n : '★') + '</b><small>' + (hot ? 'dokončené' : n === curWeek ? 'teraz' : n < curWeek ? 'nedokončené' : '🔒 ' + fmt(dateOfDay((n - 1) * 7 + 1))) + '</small></button>';
@@ -62,7 +64,9 @@
         S.viewWeek = n; render();
       };
     });
-    var now = $('.wkb.now'); if (now && $('#weeks').scrollWidth > $('#weeks').clientWidth) $('#weeks').scrollLeft = now.offsetLeft - 16;
+    var now = $('.wkb.now');
+    if (!prvy) pas.scrollLeft = stare;
+    else if (now && pas.scrollWidth > pas.clientWidth) pas.scrollLeft = now.offsetLeft - 16;
   }
 
   function render() {
