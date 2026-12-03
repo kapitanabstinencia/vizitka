@@ -52,6 +52,7 @@
             if (/^\s+$/.test(w)) { frag.appendChild(document.createTextNode(w)); return; }
             var o = document.createElement('span'), i = document.createElement('span');
             o.className = 'pw'; i.textContent = w; i.style.setProperty('--w', n++);
+            if (/ď$/.test(w)) o.style.marginRight = '.1em'; // mäkčeň prečnieva do medzery
             o.appendChild(i); frag.appendChild(o);
           });
           c.parentNode.replaceChild(frag, c);

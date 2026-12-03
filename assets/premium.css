@@ -3,8 +3,9 @@
 /* --- 1. Pohyb pri posúvaní --- */
 .prem-bar { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 200; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, var(--accent), var(--gold)); pointer-events: none; }
 .js h1.prem-split.reveal, .js h2.prem-split.reveal { opacity: 1; transform: none; }
-.pw { display: inline-block; overflow: hidden; vertical-align: bottom; padding: 0 .02em .1em; margin: 0 -.02em -.1em; }
-.pw > span { display: inline-block; transform: translateY(110%) rotate(4deg); transform-origin: 0 100%; transition: transform 1s cubic-bezier(.16, 1, .3, 1); transition-delay: calc(var(--w, 0) * 55ms + var(--i, 0) * 60ms); }
+/* orezáva sa len spodok, aby ostali celé mäkčene a dĺžne (ď, ť, Ž) */
+.pw { display: inline-block; clip-path: inset(-.4em -.4em -.02em -.4em); vertical-align: bottom; padding: 0 .02em .14em; margin: 0 -.02em -.14em; }
+.pw > span { display: inline-block; transform: translateY(125%) rotate(4deg); transform-origin: 0 100%; transition: transform 1s cubic-bezier(.16, 1, .3, 1); transition-delay: calc(var(--w, 0) * 55ms + var(--i, 0) * 60ms); }
 .pw-go .pw > span { transform: none; }
 .js .prem .reveal { transition-duration: 1s; transition-timing-function: cubic-bezier(.16, 1, .3, 1); }
 .js .prem .reveal:not(.in):not(.prem-split) { filter: blur(6px); }
