@@ -1053,3 +1053,4 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 @media (max-width: 960px) { .mgrid2 > #taskCard, .mgrid2 > #journalCard, .mgrid2 > #vdakCard, .mgrid2 > #hodnCard { min-height: 0; } }
 /* prehľad: upozornenie na krízu pri návrhu od AI */
 .navrh-pozor { padding: 12px 14px; border: 1px solid var(--accent-text); background: var(--accent-soft); border-radius: var(--radius); font-size: 15px; }
+.navrh-stitok { font-family: "IBM Plex Mono", monospace; font-size: 12px; letter-spacing: .06em; color: var(--gold); }
