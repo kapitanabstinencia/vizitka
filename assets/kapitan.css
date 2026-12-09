@@ -906,11 +906,11 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .wkb.done { border-color: var(--ok); background: var(--ok-soft); }
 .wkb.done b, .wkb.done small { color: var(--ok); }
 .tick[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: #16130A; }
-#taskCard, #journalCard { transition: border-color .3s, background .3s; }
+#taskCard, #journalCard, #vdakCard, #hodnCard { transition: border-color .3s, background .3s; }
 .z-caka { border-color: var(--accent-text); background: linear-gradient(to bottom, var(--accent-soft), var(--surface) 70%); }
-.z-hotove { border-color: var(--gold); background: linear-gradient(to bottom, var(--gold-soft), var(--surface) 70%); }
-.z-hotove .eyebrow { color: var(--gold); }
-.z-hotove .eyebrow::before { background: var(--gold); }
+.z-hotove { border-color: var(--ok); background: linear-gradient(to bottom, var(--ok-soft), var(--surface) 70%); }
+.z-hotove .eyebrow { color: var(--ok); }
+.z-hotove .eyebrow::before { background: var(--ok); }
 .wkb.caka { border-color: var(--accent-text); background: var(--accent-soft); }
 .wkb.caka b, .wkb.caka small { color: var(--accent-text); }
 #taskCard h3 { font-size: clamp(20px, 1vw + 15px, 26px); }
@@ -1030,3 +1030,24 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .hero-kapitan h1 { max-width: none; font-size: clamp(44px, 5vw, 70px); }
 .hero-kapitan h1 .riadok { display: block; white-space: nowrap; }
 @media (max-width: 900px) { .hero-kapitan h1 { font-size: clamp(28px, 9.8vw, 64px); } }
+
+/* Moja výzva: video navrchu, pod ním po dva boxy vedľa seba */
+.mgrid2 { grid-template-columns: 1fr 1fr; align-items: stretch; }
+.mgrid2 > #weekCard, .mgrid2 > .m-cela { grid-column: 1 / -1; }
+.mgrid2 > #appkaBox:empty { display: none; }
+.mgrid2 > .card { align-content: start; }
+.ulozit-riadok { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.vdak-zoznam { margin: 0; padding-left: 1.3em; display: grid; gap: 8px; }
+#vdakCard h3, #journalCard h3 { font-size: clamp(20px, 1vw + 15px, 26px); }
+@media (max-width: 960px) { .mgrid2 { grid-template-columns: 1fr; } }
+/* štyri rovnako veľké boxy, podrobnosti sa rozbalia po kliknutí (aj na PC) */
+.mgrid2 > #taskCard, .mgrid2 > #journalCard, .mgrid2 > #vdakCard, .mgrid2 > #hodnCard { display: flex; flex-direction: column; gap: 16px; min-height: 290px; }
+.mgrid2 .m-toggle { display: inline-flex; margin-top: auto; align-self: flex-start; }
+.mgrid2 .m-collapse:not(.open) .m-more { display: none; }
+.mgrid2 .m-collapse:not(.open) .m-uvod { display: grid; gap: 8px; }
+.mgrid2 .m-collapse.open .m-uvod { display: none; }
+#historyCard .m-toggle { margin-top: 0; justify-self: start; }
+/* Môj vývoj: 1 – 5 a pod nimi 6 – 10, väčšie tlačidlá */
+#hodnCard .s10 { grid-template-columns: repeat(5, 1fr); gap: 10px; }
+#hodnCard .s10 .hb { aspect-ratio: auto; min-height: 56px; font-size: 20px; border-radius: 12px; }
+@media (max-width: 960px) { .mgrid2 > #taskCard, .mgrid2 > #journalCard, .mgrid2 > #vdakCard, .mgrid2 > #hodnCard { min-height: 0; } }

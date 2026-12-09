@@ -143,14 +143,11 @@
         '<label class="field" for="jText">' + (sel === curDay ? 'Dnešný zápis' : 'Včerajší zápis (dá sa ešte doplniť)') +
         '<textarea id="jText" maxlength="10000"' + (locked ? ' readonly' : '') + ' placeholder="Píš úprimne. Počas testovania to vidíš ty a Kapitán.">' + (e && e.text ? esc(e.text) : '') + '</textarea></label>' +
         (locked ? replyHtml(e) : '') +
-        '<div class="grat"><span class="eyebrow">3 vďačnosti na večer</span>' +
-        [0, 1, 2].map(function (i) { return '<input type="text" id="g' + i + '" maxlength="300" aria-label="Vďačnosť ' + (i + 1) + '" placeholder="' + (i + 1) + '. za čo som dnes vďačný" value="' + esc(g[i] || '') + '"' + (locked ? ' readonly' : '') + '>'; }).join('') + '</div>' +
         '<div id="crisisBox"></div>' +
         (locked ? '' : '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><span class="mono muted">' + (e && e.text ? 'Uložené · upraviť sa dá, kým nepríde odpoveď' : 'Uložením sa deň odškrtne') + '</span><button type="button" class="btn btn-primary" id="jSave">' + (e && e.text ? 'Uložiť zmeny' : 'Uložiť zápis') + '</button></div>');
     }
     $('#journalCard').innerHTML = '<p class="eyebrow">Môj denník · týždeň ' + curWeek + '</p>' +
-      '<div class="hodn-w" id="hWidget"></div>' +
-      '<div class="m-uvod"><h3 style="margin:0">' + esc(w.daily) + '</h3><p class="muted" style="margin:0">Pár viet a 3 vďačnosti na večer.</p></div>' +
+            '<div class="m-uvod"><h3 style="margin:0">' + esc(w.daily) + '</h3><p class="muted" style="margin:0">Pár úprimných viet o dnešku.</p></div>' +
       '<div class="m-more"><div class="days">' + daysHtml + '</div>' + body + '</div>' +
       '<button type="button" class="btn small m-toggle' + (zapisane(curDay) ? '' : ' btn-primary') + '"></button>';
     zbalovanie($('#journalCard'), 'dennik', zapisane(curDay) ? 'Pozrieť zápis' : 'Napísať zápis');
@@ -158,29 +155,71 @@
     $('#journalCard').classList.toggle('z-caka', !zapisane(curDay));
     $$('.day').forEach(function (b) { b.onclick = function () { S.selDay = +b.dataset.day; S.grafZmena = false; renderJournal(); }; });
     renderHodn();
+    renderVdak();
     var sv = $('#jSave');
     if (sv) sv.onclick = function () { ulozZapis(sel, e); };
     renderHistory();
   }
 
   function ulozZapis(sel, e) {
-    var t = $('#jText').value.trim(), v = [0, 1, 2].map(function (i) { return $('#g' + i).value.trim(); });
+    var t = $('#jText').value.trim();
     if (!t) { toast('Napíš aspoň pár slov'); return; }
     $('#jSave').disabled = true;
     var volanie = vFronte(function () {
       return S.vDb[sel]
-        ? CLEN.db('zapisky?den=eq.' + sel, { method: 'PATCH', body: JSON.stringify({ text: t, vdacnosti: v }) })
-        : CLEN.db('zapisky', { method: 'POST', body: JSON.stringify({ user_id: S.id, den: sel, text: t, vdacnosti: v }) }).then(function () { S.vDb[sel] = true; });
+        ? CLEN.db('zapisky?den=eq.' + sel, { method: 'PATCH', body: JSON.stringify({ text: t }) })
+        : CLEN.db('zapisky', { method: 'POST', body: JSON.stringify({ user_id: S.id, den: sel, text: t }) }).then(function () { S.vDb[sel] = true; });
     });
     volanie.then(function () {
-      var hod = S.entries[sel] ? S.entries[sel].hodnotenie : null;
-      S.entries[sel] = { den: sel, text: t, vdacnosti: v, hodnotenie: hod, odpoved: e ? e.odpoved : null };
+      var st = S.entries[sel] || {};
+      S.entries[sel] = { den: sel, text: t, vdacnosti: st.vdacnosti || [], hodnotenie: st.hodnotenie != null ? st.hodnotenie : null, odpoved: e ? e.odpoved : null };
       var krizovy = /nechcem žiť|nechcem zit|zabiť sa|zabit sa|samovra|ublížiť si|ublizit si|skonč(iť|ím) so životom|skoncit so zivotom|nemá zmysel žiť|nema zmysel zit/i.test(t);
       renderJournal();
       if (krizovy) {
         $('#crisisBox').innerHTML = '<div class="crisis"><b>Ďakujem, že si to napísal. Nemusíš v tom byť sám.</b><span>Linka dôvery Nezábudka <b class="mono">0800 800 566</b> (nonstop, zadarmo). Ak si v ohrození, volaj <b>112</b>.</span></div>';
       } else toast('Zápis uložený, deň odškrtnutý ✓');
     }).catch(function () { if ($('#jSave')) $('#jSave').disabled = false; chyba(); });
+  }
+
+  // 3 vďačnosti: vlastný box, ukladajú sa zvlášť, deň sa vyberá v denníku
+  var vdakPlne = function (n) { var g = S.entries[n] && S.entries[n].vdacnosti || []; return g.filter(function (x) { return x && x.trim(); }).length >= 3; };
+  function renderVdak() {
+    var sel = S.selDay, dnes = sel === curDay, editable = dnes || sel === curDay - 1, e = S.entries[sel], g = e && e.vdacnosti || [];
+    var locked = !!(e && e.odpoved), hotove = vdakPlne(sel);
+    var telo;
+    if (!editable || locked) {
+      var z = g.filter(function (x) { return x && x.trim(); });
+      telo = z.length ? '<ol class="vdak-zoznam">' + z.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>'
+        : '<p class="muted" style="margin:0">V tento deň vďačnosti nie sú zapísané.</p>';
+    } else {
+      telo = '<div class="grat">' + [0, 1, 2].map(function (i) { return '<input type="text" id="g' + i + '" maxlength="300" aria-label="Vďačnosť ' + (i + 1) + '" placeholder="' + (i + 1) + '. za čo som ' + (dnes ? 'dnes' : 'včera') + ' vďačný" value="' + esc(g[i] || '') + '">'; }).join('') + '</div>' +
+        '<div class="ulozit-riadok"><span class="mono muted">' + (hotove ? 'Uložené ✓' : 'Všetky tri a box zozelenie') + '</span><button type="button" class="btn ' + (hotove ? '' : 'btn-primary') + '" id="gSave">' + (hotove ? 'Uložiť zmeny' : 'Uložiť vďačnosti') + '</button></div>';
+    }
+    var pocet = g.filter(function (x) { return x && x.trim(); }).length;
+    $('#vdakCard').innerHTML = '<p class="eyebrow">3 vďačnosti · ' + (dnes ? 'dnes' : sel === curDay - 1 ? 'včera' : 'deň ' + sel) + '</p>' +
+      '<h3 style="margin:0">Za čo som ' + (dnes ? 'dnes' : 'v ten deň') + ' vďačný?</h3>' +
+      '<p class="muted m-uvod" style="margin:0">' + (hotove ? 'Všetky tri sú zapísané.' : pocet ? 'Zapísané ' + pocet + ' z 3.' : 'Tri malé veci, ktoré dnes stáli za to.') + '</p>' +
+      '<div class="m-more">' + telo + '</div>' +
+      '<button type="button" class="btn small m-toggle' + (hotove || !editable ? '' : ' btn-primary') + '"></button>';
+    zbalovanie($('#vdakCard'), 'vdak', hotove ? 'Pozrieť vďačnosti' : editable && !locked ? 'Napísať vďačnosti' : 'Pozrieť vďačnosti');
+    $('#vdakCard').classList.toggle('z-hotove', hotove);
+    $('#vdakCard').classList.toggle('z-caka', !hotove && editable);
+    var b = $('#gSave');
+    if (b) b.onclick = function () { ulozVdak(sel); };
+  }
+  function ulozVdak(sel) {
+    var v = [0, 1, 2].map(function (i) { return $('#g' + i).value.trim(); });
+    if (!v.some(Boolean)) { toast('Napíš aspoň jednu vec, za ktorú si vďačný'); return; }
+    $('#gSave').disabled = true;
+    vFronte(function () {
+      return S.vDb[sel]
+        ? CLEN.db('zapisky?den=eq.' + sel, { method: 'PATCH', body: JSON.stringify({ vdacnosti: v }) })
+        : CLEN.db('zapisky', { method: 'POST', body: JSON.stringify({ user_id: S.id, den: sel, vdacnosti: v }) }).then(function () { S.vDb[sel] = true; });
+    }).then(function () {
+      if (S.entries[sel]) S.entries[sel].vdacnosti = v; else S.entries[sel] = { den: sel, text: null, vdacnosti: v, hodnotenie: null, odpoved: null };
+      renderVdak();
+      toast(vdakPlne(sel) ? 'Vďačnosti uložené ✓' : 'Uložené, ešte doplň ' + v.filter(function (x) { return !x; }).length);
+    }).catch(function () { if ($('#gSave')) $('#gSave').disabled = false; chyba(); });
   }
 
   function renderHistory() {
@@ -232,7 +271,9 @@
     var den = S.selDay === curDay || S.selDay === curDay - 1 ? S.selDay : null, dnes = den === curDay;
     var d = den && S.entries[den], h = d && d.hodnotenie != null ? d.hodnotenie : null;
     var nieco = Object.keys(S.entries).some(function (k) { return S.entries[k].hodnotenie != null; });
-    if (!den && !nieco) { box.innerHTML = ''; return; }
+    $('#hodnCard').classList.toggle('z-hotove', h != null);
+    $('#hodnCard').classList.toggle('z-caka', den != null && h == null);
+    if (!den && !nieco) { box.innerHTML = '<p class="muted" style="margin:0">Ohodnotiť sa dá dnešok a včerajšok.</p>'; return; }
     var otvor = !den || (h != null && !S.grafZmena), pred = animuj ? false : otvor, tlac = '';
     for (var i = 1; i <= 10; i++) tlac += '<button type="button" class="hb" data-h="' + i + '" style="--h:' + odtien(i) + '" aria-pressed="' + (h === i) + '">' + i + '</button>';
     box.innerHTML = '<div class="zbal' + (pred ? ' zavrete' : '') + '" id="gStup"><div><span class="g-otazka">' + (dnes ? 'Ako sa dnes máš?' : 'Ako si sa mal včera?') + '</span>' +

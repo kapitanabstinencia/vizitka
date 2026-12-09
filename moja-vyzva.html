@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="Kapitán">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="assets/kapitan.css?v=54">
+<link rel="stylesheet" href="assets/kapitan.css?v=55">
 </head>
 <body>
 
@@ -48,17 +48,15 @@
     <div id="odpBox"></div>
     <div class="weeks" id="weeks" aria-label="Týždne výzvy"></div>
 
-    <div class="mgrid">
-      <div class="stack">
-        <div class="card" id="weekCard"></div>
-        <div class="card" id="taskCard"></div>
-      </div>
-      <div class="stack">
-        <div class="card" id="journalCard"></div>
-        <div class="card" id="historyCard"></div>
-        <div class="helpstrip"><span>Je ti veľmi zle? Nie si v tom sám.</span><a class="btn small" href="pomoc.html">Pomoc a kontakty</a></div>
-        <div id="appkaBox"></div>
-      </div>
+    <div class="mgrid mgrid2">
+      <div class="card" id="weekCard"></div>
+      <div class="card" id="taskCard"></div>
+      <div class="card" id="journalCard"></div>
+      <div class="card" id="vdakCard"></div>
+      <div class="card" id="hodnCard"><p class="eyebrow">Môj vývoj</p><div class="hodn-w" id="hWidget"></div></div>
+      <div class="card m-cela" id="historyCard"></div>
+      <div class="helpstrip m-cela"><span>Je ti veľmi zle? Nie si v tom sám.</span><a class="btn small" href="pomoc.html">Pomoc a kontakty</a></div>
+      <div id="appkaBox" class="m-cela"></div>
     </div>
   </div>
 </main>
@@ -78,6 +76,6 @@
 <script src="assets/appka.js?v=3"></script>
 <script src="assets/ulohy.js?v=1"></script>
 <script src="assets/vety.js?v=2"></script>
-<script src="assets/vyzva.js?v=23"></script>
+<script src="assets/vyzva.js?v=24"></script>
 </body>
 </html>
