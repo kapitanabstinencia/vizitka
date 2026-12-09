@@ -61,6 +61,13 @@ var CLEN = (function () {
         return o.status === 200 ? o.json() : null;
       });
     },
+    // Volanie serverovej funkcie v Supabase za prihláseného (napr. navrh pre Kapitána)
+    funkcia: function (meno, data) {
+      return this.relacia().then(function (r) {
+        if (!r) throw new Error('odhlaseny');
+        return fetch(API + '/functions/v1/' + meno, { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json', Authorization: 'Bearer ' + r.token }, body: JSON.stringify(data || {}) });
+      }).then(function (o) { return o.json().catch(function () { return {}; }).then(function (d) { d.ok = o.ok; d.status = o.status; return d; }); });
+    },
     // Dočasný odkaz na video vydá server len pre prihláseného člena a otvorený týždeň
     video: function (tyzden, box) {
       box.innerHTML = '<span class="cap">Načítavam video…</span>';

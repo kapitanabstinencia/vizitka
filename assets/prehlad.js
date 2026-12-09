@@ -51,7 +51,7 @@
       (z.text ? '<div style="white-space:pre-wrap">' + esc(z.text) + '</div>' : '<div class="muted">Len hodnotenie dňa, bez zápisu.</div>') +
       (vd.length ? '<div class="muted" style="font-size:14px">Vďačnosti: ' + vd.map(esc).join(' · ') + '</div>' : '') +
       (!z.text ? '</div>' : '<textarea aria-label="Odpoveď na deň ' + z.den + '" maxlength="5000" placeholder="Tvoja odpoveď…">' + esc(z.odpoved || '') + '</textarea>' +
-      '<div style="display:flex;justify-content:flex-end"><button type="button" class="btn small" data-odpovedz>' + (z.odpoved ? 'Uložiť úpravu' : 'Odpovedať') + '</button></div></div>');
+      '<div class="navrh-pozor" hidden></div><div style="display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap"><button type="button" class="btn small" data-navrh>✨ Návrh od AI</button><button type="button" class="btn small" data-odpovedz>' + (z.odpoved ? 'Uložiť úpravu' : 'Odpovedať') + '</button></div></div>');
   }
   function ulohaHtml(u) {
     var zad = ULOHY[u.tyzden - 1], odp = u.odpovede || {};
@@ -162,6 +162,24 @@
     if (tab === 'prehlad') renderPrehlad();
     else if (tab === 'denniky') renderDenniky();
     else renderClenovia();
+    $$('[data-navrh]').forEach(function (b) {
+      b.onclick = function () {
+        var box = b.closest('.entry'), clen = C[+box.dataset.clen], den = +box.dataset.den, ta = box.querySelector('textarea'), poz = box.querySelector('.navrh-pozor');
+        var z = clen.zapisky.filter(function (x) { return x.den === den; })[0];
+        if (ta.value.trim() && !confirm('V políčku už je text. Nahradiť ho návrhom od AI?')) return;
+        var pred = clen.zapisky.filter(function (x) { return x.den < den && x.text; }).slice(0, 3).map(function (x) { return { den: x.den, text: x.text, odpoved: x.odpoved }; });
+        b.disabled = true; b.textContent = 'Píšem návrh…'; poz.hidden = true;
+        CLEN.funkcia('navrh', { den: den, text: z.text, hodnotenie: z.hodnotenie, vdacnosti: z.vdacnosti, prezyvka: clen.prezyvka, predosle: pred }).then(function (d) {
+          if (!d.ok) {
+            var CHYBY = { kluc: 'Chýba alebo nesedí kľúč od Anthropicu v Supabase.', limit: 'Priveľa návrhov naraz, skús o minútu.', 'len-kapitan': 'Návrh môže pýtať len Kapitánov účet.', odmietnute: 'AI tento zápis odmietla spracovať, odpíš vlastnými slovami.' };
+            throw new Error(CHYBY[d.chyba] || (d.status === 404 ? 'Funkcia navrh ešte nie je nasadená v Supabase.' : 'Návrh sa nepodaril' + (d.sprava ? ': ' + d.sprava : '.')));
+          }
+          ta.value = d.navrh; ta.style.height = 'auto'; ta.style.height = (ta.scrollHeight + 4) + 'px'; ta.focus();
+          if (d.kriza) { poz.hidden = false; poz.innerHTML = '<b>Pozor, môže ísť o krízu.</b> Zváž, či sa mu neozveš aj osobne. Kontakty sú v návrhu.'; }
+          toast('Návrh je v políčku. Prečítaj, uprav a potom odošli.');
+        }).catch(function (e) { toast(e.message || 'Návrh sa nepodaril.'); }).then(function () { b.disabled = false; b.textContent = '✨ Návrh od AI'; });
+      };
+    });
     $$('[data-odpovedz]').forEach(function (b) {
       b.onclick = function () {
         var box = b.closest('.entry'), clen = C[+box.dataset.clen], den = +box.dataset.den, text = box.querySelector('textarea').value.trim();
