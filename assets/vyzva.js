@@ -385,6 +385,35 @@
     box.innerHTML = '<div class="card veta"><p class="eyebrow">Veta na dnes · deň ' + curDay + '</p><q>' + esc(v) + '</q></div>';
   }
 
+  // Návod k výzve (video 0 v Bunny): prvý týždeň hore, kým ho člen neskryje; video sa načíta až po kliknutí.
+  // Z menu (#navod) sa ukáže kedykoľvek a video sa rovno načíta.
+  function renderNavod(zMenu) {
+    var box = $('#navodBox'), kluc = 'ka_navod_skryt_' + S.id;
+    if (!box) return;
+    if (!zMenu) {
+      if (curDay > 7) return;
+      try { if (localStorage.getItem(kluc)) return; } catch (e) {}
+    }
+    box.innerHTML = '<div class="card" style="display:grid;gap:14px;padding:clamp(18px,3vw,26px);margin-bottom:14px">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><p class="eyebrow" style="margin:0">Návod · 5 minút</p>' +
+      '<button class="btn small" type="button" id="navodSkry">Skryť</button></div>' +
+      '<h2 style="margin:0">Ako používať výzvu</h2>' +
+      '<p class="muted" style="margin:0">Kapitán ti ukáže, kde je video, úloha, denník aj vďačnosti a čo znamenajú farby týždňov. Pozri si ho skôr, než začneš klikať naslepo.</p>' +
+      '<div id="navodVid"><button class="btn btn-primary" type="button" id="navodPusti">▶ Pustiť návod</button></div></div>';
+    $('#navodSkry').onclick = function () { try { localStorage.setItem(kluc, '1'); } catch (e) {} box.innerHTML = ''; };
+    $('#navodPusti').onclick = function () {
+      var v = $('#navodVid'); v.className = 'video'; v.innerHTML = '';
+      if (CLEN.video) CLEN.video(0, v);
+    };
+    if (zMenu) { $('#navodPusti').click(); box.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+  }
+  function navodZMenu() {
+    if (location.hash !== '#navod' || !S.id) return;
+    history.replaceState(null, '', location.pathname + location.search);
+    renderNavod(true);
+  }
+  window.addEventListener('hashchange', navodZMenu);
+
   $('#odhlas').onclick = function (e) {
     e.preventDefault();
     CLEN.odhlas().then(function () { location.href = 'clenska.html'; });
@@ -421,6 +450,8 @@
       if (!S.prez) prezyvkaForm();
       $('#soberN').textContent = curDay;
       renderVeta();
+      renderNavod();
+      navodZMenu();
       render();
       renderOdpovede();
     });

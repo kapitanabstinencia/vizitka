@@ -159,13 +159,23 @@ var CLEN = (function () {
   var OBALKA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>';
   var CLOVEK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>';
 
+  // Krátky návod k prihláseniu (verejné video na webe), pustí sa až po ťuknutí
+  var NAVOD = '<button type="button" id="lgNavodBtn" style="justify-self:start;background:none;border:0;padding:0;color:var(--accent-text);font:inherit;font-size:15px;font-weight:600;cursor:pointer">▶ Prvýkrát tu? Pozri si 20-sekundový návod</button><div id="lgNavod"></div>';
+  function navod() {
+    var b = karta.querySelector('#lgNavodBtn');
+    if (b) b.onclick = function () {
+      karta.querySelector('#lgNavod').innerHTML = '<video controls autoplay playsinline poster="video/navod-prihlasenie.jpg" style="width:100%;border-radius:12px;display:block"><source src="video/navod-prihlasenie.mp4" type="video/mp4"></video>';
+      b.remove();
+    };
+  }
   function formular(chyba, email) {
     karta.innerHTML = '<div class="lc-top"><h2>' + ZAMOK + 'Prihlásenie</h2><span class="chip warn">Testovanie</span></div>' +
       (chyba ? '<p class="lg-chyba" role="alert">' + chyba + '</p>' : '') +
       '<label for="lgMail">E-mail</label><input type="email" id="lgMail" placeholder="tvoj@email.sk" autocomplete="email" required>' +
       '<label class="check" style="font-size:14px;font-weight:400;margin:0"><input type="checkbox" required><span>Súhlasím so spracovaním osobných údajov podľa <a href="ochrana-udajov.html">zásad ochrany osobných údajov</a>.</span></label>' +
       '<button class="btn btn-primary" type="submit">Pošli mi prihlasovací odkaz</button>' +
-      '<p class="nt">Heslo netreba, na e-mail ti príde odkaz. Pokojne použi e-mail, ktorý nikto nepozná. Zatiaľ len pre pozvaných testerov.</p>';
+      '<p class="nt">Heslo netreba, na e-mail ti príde odkaz. Pokojne použi e-mail, ktorý nikto nepozná. Zatiaľ len pre pozvaných testerov.</p>' + NAVOD;
+    navod();
     if (email) karta.querySelector('#lgMail').value = email;
     karta.onsubmit = function (e) {
       e.preventDefault();
