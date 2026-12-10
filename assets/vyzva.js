@@ -414,6 +414,26 @@
     };
     if (zMenu) { $('#navodPusti').click(); box.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
   }
+  // Pri prvom vstupe do výzvy (prvý týždeň) vyskočí návod v okne, dá sa preskočiť; na zariadení sa ukáže len raz
+  function navodVitaj() {
+    var kluc = 'ka_navod_videl_' + S.id;
+    if (curDay > 7) return;
+    try { if (localStorage.getItem(kluc)) return; localStorage.setItem(kluc, '1'); } catch (e) { return; }
+    var m = document.createElement('div');
+    m.className = 'modal'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', 'Návod k výzve');
+    m.innerHTML = '<div class="card" style="width:min(860px,100%)"><p class="eyebrow" style="margin:0">Vitaj na palube</p>' +
+      '<h2>Najprv 5 minút s Kapitánom</h2>' +
+      '<p class="muted" style="margin:0">Ukážem ti, ako výzva funguje. Ak sa chceš rozhliadnuť sám, pokojne preskoč, návod nájdeš hore v menu.</p>' +
+      '<div class="video" id="navodOkno"></div>' +
+      '<div class="row-end"><button class="btn" type="button" id="navodPreskoc">Preskočiť a ísť do výzvy</button></div></div>';
+    document.body.appendChild(m);
+    var zavri = function () { m.remove(); document.removeEventListener('keydown', esc2); };
+    var esc2 = function (e) { if (e.key === 'Escape') zavri(); };
+    document.addEventListener('keydown', esc2);
+    m.querySelector('#navodPreskoc').onclick = zavri;
+    m.querySelector('#navodPreskoc').focus();
+    if (CLEN.video) CLEN.video(0, m.querySelector('#navodOkno'));
+  }
   function navodZMenu() {
     if (location.hash !== '#navod' || !S.id) return;
     history.replaceState(null, '', location.pathname + location.search);
@@ -459,6 +479,7 @@
       renderVeta();
       renderNavod();
       navodZMenu();
+      navodVitaj();
       render();
       renderOdpovede();
     });
