@@ -385,14 +385,21 @@
     box.innerHTML = '<div class="card veta"><p class="eyebrow">Veta na dnes · deň ' + curDay + '</p><q>' + esc(v) + '</q></div>';
   }
 
-  // Návod k výzve (video 0 v Bunny): prvý týždeň hore, kým ho člen neskryje; video sa načíta až po kliknutí.
-  // Z menu (#navod) sa ukáže kedykoľvek a video sa rovno načíta.
+  // Návod k výzve (video 0 v Bunny): prvý týždeň hore; po Skryť ostane tenký pruh, ktorý sa dá znova rozkliknúť.
+  // Video sa načíta až po kliknutí. Z menu (#navod) sa ukáže kedykoľvek a video sa rovno načíta.
   function renderNavod(zMenu) {
     var box = $('#navodBox'), kluc = 'ka_navod_skryt_' + S.id;
     if (!box) return;
     if (!zMenu) {
-      if (curDay > 7) return;
-      try { if (localStorage.getItem(kluc)) return; } catch (e) {}
+      if (curDay > 7) { box.innerHTML = ''; return; }
+      var skryty = false;
+      try { skryty = !!localStorage.getItem(kluc); } catch (e) {}
+      if (skryty) {
+        box.innerHTML = '<button type="button" class="card" id="navodRozbal" style="display:flex;width:100%;justify-content:space-between;align-items:center;gap:12px;padding:14px clamp(18px,3vw,26px);margin-bottom:14px;font:inherit;color:inherit;text-align:left;cursor:pointer">' +
+          '<span><b>▶ Ako používať výzvu</b> <span class="muted">· návod na 5 minút</span></span><span class="muted" aria-hidden="true">Rozbaliť ▾</span></button>';
+        $('#navodRozbal').onclick = function () { try { localStorage.removeItem(kluc); } catch (e) {} renderNavod(); };
+        return;
+      }
     }
     box.innerHTML = '<div class="card" style="display:grid;gap:14px;padding:clamp(18px,3vw,26px);margin-bottom:14px">' +
       '<div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><p class="eyebrow" style="margin:0">Návod · 5 minút</p>' +
@@ -400,7 +407,7 @@
       '<h2 style="margin:0">Ako používať výzvu</h2>' +
       '<p class="muted" style="margin:0">Kapitán ti ukáže, kde je video, úloha, denník aj vďačnosti a čo znamenajú farby týždňov. Pozri si ho skôr, než začneš klikať naslepo.</p>' +
       '<div id="navodVid"><button class="btn btn-primary" type="button" id="navodPusti">▶ Pustiť návod</button></div></div>';
-    $('#navodSkry').onclick = function () { try { localStorage.setItem(kluc, '1'); } catch (e) {} box.innerHTML = ''; };
+    $('#navodSkry').onclick = function () { try { localStorage.setItem(kluc, '1'); } catch (e) {} renderNavod(); };
     $('#navodPusti').onclick = function () {
       var v = $('#navodVid'); v.className = 'video'; v.innerHTML = '';
       if (CLEN.video) CLEN.video(0, v);
