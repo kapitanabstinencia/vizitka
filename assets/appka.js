@@ -10,7 +10,8 @@
   var iOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
   var mobil = iOS || /Android|Mobi/.test(ua);
   var KLUC = 'ka_appka_skryt' + location.pathname;
-  function skryte() { try { return localStorage.getItem(KLUC) === '1'; } catch (e) { return false; } }
+  // Skryť platí 30 dní, potom sa box ukáže znova (napr. keď si niekto appku zmazal)
+  function skryte() { try { var t = +localStorage.getItem(KLUC); return t > 1 && Date.now() - t < 30 * 864e5; } catch (e) { return false; } }
   if (skryte()) return;
   var NAZOV = box.dataset.text || 'Výzva ako appka';
   var ZDIELAT = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="display:inline-block;vertical-align:-3px;margin:0 2px"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 11v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8"/></svg>';
@@ -42,7 +43,7 @@
     box.innerHTML = '<div class="card" style="padding:clamp(18px,3vw,24px);display:grid;gap:16px">' +
       '<div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><b style="font-size:17px">📲 ' + NAZOV + '</b>' +
       '<button class="btn small" type="button" data-skryt>Skryť</button></div>' + riadky.join('') + '</div>';
-    box.querySelector('[data-skryt]').onclick = function () { try { localStorage.setItem(KLUC, '1'); } catch (e) {} box.innerHTML = ''; };
+    box.querySelector('[data-skryt]').onclick = function () { try { localStorage.setItem(KLUC, String(Date.now())); } catch (e) {} box.innerHTML = ''; };
     var b = box.querySelector('[data-instaluj]');
     if (b) b.onclick = function () {
       vyzva.prompt();
