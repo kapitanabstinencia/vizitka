@@ -78,7 +78,9 @@
       $('#weekCard').innerHTML = '<p class="eyebrow">Týždeň ' + S.viewWeek + (S.viewWeek === curWeek ? ' · aktuálny' : '') + '</p>' +
         '<h2>' + esc(w.t) + '</h2>' +
         '<div class="video" id="videoBox"><span class="cap">VIDEO · TÝŽDEŇ ' + S.viewWeek + '</span></div>' +
-        '<div class="materialy" id="matBox"></div>';
+        '<div class="materialy" id="matBox"></div>' +
+        // V 11. lekcii Kapitán sľubuje zoznam liečební „pod videom“, je na stránke Pomoc
+        (S.viewWeek === 11 ? '<div class="stiahni"><a class="btn small" href="pomoc.html#liecebne">→ Zoznam liečební</a></div>' : '');
       if (CLEN.video) CLEN.video(S.viewWeek, $('#videoBox'));
       if (CLEN.materialy) CLEN.materialy(S.viewWeek, $('#matBox'));
     }
