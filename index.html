@@ -21,7 +21,7 @@
 <link rel="apple-touch-icon" href="obrazky/apple-touch-icon.png">
 <meta name="theme-color" content="#0A0B0D">
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="assets/kapitan.css?v=57">
+<link rel="stylesheet" href="assets/kapitan.css?v=58">
 <link rel="stylesheet" href="assets/premium.css?v=4">
 </head>
 <body>
@@ -334,6 +334,17 @@
     </div>
     <p class="promo-strip reveal">Začíname čoskoro · prvých 30 ľudí má zľavu 30% na všetky platené balíky</p>
     <div class="prices" id="priceCards"></div>
+    <div class="card vip-pas reveal">
+      <div class="vl"><span class="chip">★ Osobné vedenie · len 5 miest naraz</span>
+        <h3>VIP: celú výzvu ťa vediem osobne ja</h3>
+        <p>Všetko z PRO a k tomu 12 osobných konzultácií, každý týždeň jedna, a prioritný kontakt v dohodnutých hodinách. Pre toho, kto chce mať Kapitána po boku celú cestu.</p></div>
+      <div class="vr"><div class="va">1 290 €</div><small>alebo 12 × 112,90 € · po webinári 1 090 €</small>
+        <button type="button" class="btn" data-buy="vip">Chcem ísť s tebou</button></div>
+    </div>
+    <div class="card zdarma-pas reveal">
+      <div><b>Nemáš teraz na to peniaze?</b> <span class="muted">Nevadí. Prvú lekciu ti dám zadarmo a na stránke Pomoc nájdeš kluby abstinentov aj liečebne, ktoré platí poisťovňa.</span></div>
+      <div class="tl"><a class="btn small" href="#test">Prvá lekcia zadarmo</a><a class="btn small" href="pomoc.html">Pomoc zadarmo</a></div>
+    </div>
     <div class="card guar reveal">
       <div><b>14-dňová garancia</b> vrátenia peňazí na všetky balíky, bez otázok. Pri VIP sa odpočíta 98 € za každú konzultáciu, ktorá už prebehla.</div>
     </div>
@@ -417,15 +428,15 @@
 
   var PRICES = [
     { id: "webinar", tag: "Zadarmo", name: "Úvodný webinár", desc: "Môj osobný príbeh, prehľad celej metódy a priestor na tvoje otázky.", items: ["cca 60 minút · live alebo záznam", "online, anonymne v skupine", "žiadna platba, žiadny záväzok"], amt: "0 €", cta: "Chcem webinár zadarmo" },
-    { id: "zaklad", tag: "Samoštúdium", name: "Základná výzva", desc: "Celý program, ak chceš ísť sám a vlastným tempom.", items: ["12 + 1 týždňov: videá, PDF, úlohy", "krízový plán, spôsoby odmietania a zoznam potravín s alkoholom", "denník s otázkou na každý deň", "prístup na 4 mesiace", "na PRO môžeš kedykoľvek prejsť doplatením rozdielu"], no: ["bez komunity a spätnej väzby"], amt: "49 €", inst: "bez splátok", cta: "Idem po svojom" },
-    { id: "pro", tag: "Najčastejšia voľba", name: "PRO výzva", desc: "Celý program plus podpora, aby si na to nebol sám.", items: ["všetko zo Základnej výzvy", "doživotný prístup k celej výzve", "spätná väzba na tvoj denník", "uzavretá komunita + online A-klub", "body za úlohy → zľava na osobnú konzultáciu"], amt: "119 €", inst: "alebo 2 × 62,50 €", cta: "Chcem nový život", pro: true },
+    { id: "zaklad", tag: "Samoštúdium", name: "Základná výzva", desc: "Celý program, ak chceš ísť sám a vlastným tempom.", items: ["12 + 1 týždňov: videá, PDF, úlohy", "krízový plán, spôsoby odmietania a zoznam rizikových potravín", "denník s otázkou na každý deň", "prístup na 4 mesiace"], no: ["bez spätnej väzby na denník", "bez komunity a online A-klubu", "po 4 mesiacoch prístup končí"], amt: "49 €", inst: "asi 12 € mesačne · na PRO prejdeš doplatením rozdielu", cta: "Idem po svojom" },
+    { id: "pro", tag: "Najčastejšia voľba", name: "PRO výzva", desc: "Celý program plus podpora, aby si na to nebol sám.", items: ["všetko zo Základnej výzvy", "<b>doživotný prístup</b> k celej výzve", "<b>spätná väzba na tvoj denník</b>", "uzavretá komunita + online A-klub", "body za úlohy → zľava na osobnú konzultáciu"], amt: "119 €", inst: "len o 70 € viac ako Základ · alebo 2 × 62,50 €", cta: "Chcem nový život", pro: true },
     { id: "vip", tag: "Osobné vedenie", name: "VIP vedenie", desc: "Celú výzvu ťa vediem osobne ja.", items: ["všetko z PRO", "12 osobných konzultácií, každý týždeň jedna", "prioritný kontakt v dohodnutých hodinách", "len 5 miest naraz"], amt: "1 290 €", inst: "alebo 12 × 112,90 €<br>po webinári 1 090 €", cta: "Chcem ísť s tebou" },
   ];
-  $('#priceCards').innerHTML = PRICES.map(function (p, i) {
+  $('#priceCards').innerHTML = PRICES.filter(function (p) { return p.id !== 'vip'; }).map(function (p, i) {
     return '<article class="card price reveal' + (p.pro ? ' pro' : '') + '" style="--i:' + i + '">' +
       '<span class="chip ' + (p.pro ? 'accent' : '') + '" style="align-self:flex-start">' + p.tag + '</span>' +
       '<h3>' + p.name + '</h3><p class="desc">' + p.desc + '</p>' +
-      '<ul>' + p.items.map(function (x) { return '<li>' + x + '</li>'; }).join('') + (p.no || []).map(function (x) { return '<li class="no">' + x + '</li>'; }).join('') + '</ul>' +
+      '<ul>' + p.items.map(function (x) { return '<li><span>' + x + '</span></li>'; }).join('') + (p.no || []).map(function (x) { return '<li class="no">' + x + '</li>'; }).join('') + '</ul>' +
       '<div class="amt">' + p.amt + (p.id !== 'webinar' ? '<small>jednorazovo</small>' : '') + '</div>' +
       (p.inst ? '<div class="inst">' + p.inst + '</div>' : '') +
       '<button type="button" class="btn ' + (p.pro ? 'btn-primary' : '') + '" data-buy="' + p.id + '">' + p.cta + '</button></article>';

@@ -332,7 +332,7 @@ footer .credits a { color: var(--muted); }
 .who .tag { font-family: "IBM Plex Mono", monospace; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-text); margin-bottom: 32px; }
 .who p { color: var(--muted); margin: 0; }
 
-.prices { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; align-items: stretch; }
+.prices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: stretch; }
 .price { padding: 28px 24px; display: flex; flex-direction: column; gap: 14px; }
 .price h3 { font-size: 22px; margin: 0; }
 .price .desc { color: var(--muted); margin: 0; font-size: 15px; }
@@ -349,6 +349,26 @@ footer .credits a { color: var(--muted); }
 .price .btn { width: 100%; }
 .price.pro { border-color: var(--accent-text); background: linear-gradient(to bottom, var(--accent-soft), var(--surface) 45%); }
 .price.pro:hover { border-color: var(--accent-text); }
+.price li b { font-weight: 700; color: var(--text); }
+/* VIP ako zlatý pás pod kartami a pruh s pomocou zadarmo */
+.vip-pas { margin-top: 16px; padding: 26px 28px; display: grid; grid-template-columns: 1fr auto; gap: 28px; align-items: center; border-color: var(--gold); background: linear-gradient(120deg, var(--gold-soft), var(--surface) 70%); }
+.vip-pas:hover { border-color: var(--gold); }
+.vip-pas .chip { justify-self: start; color: var(--gold); border-color: var(--gold); }
+.vip-pas h3 { margin: 0; font-size: 24px; }
+.vip-pas p { margin: 0; color: var(--muted); }
+.vip-pas .vl { display: grid; gap: 10px; }
+.vip-pas .vr { display: grid; gap: 6px; justify-items: end; text-align: right; }
+.vip-pas .va { font-size: 30px; font-weight: 800; letter-spacing: -.02em; color: var(--gold); white-space: nowrap; }
+.vip-pas .vr small { font-size: 13px; color: var(--muted); }
+.vip-pas .btn { margin-top: 6px; border-color: var(--gold); color: var(--gold); }
+.zdarma-pas { margin-top: 16px; padding: 20px 24px; display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.zdarma-pas .muted { color: var(--muted); }
+.zdarma-pas .tl { display: flex; gap: 8px; flex-wrap: wrap; }
+@media (max-width: 700px) {
+  .vip-pas { grid-template-columns: 1fr; gap: 18px; padding: 22px 20px; }
+  .vip-pas .vr { justify-items: start; text-align: left; }
+  .vip-pas .btn { width: 100%; }
+}
 .guar { display: flex; gap: 20px; align-items: center; margin: 32px 0 16px; padding: 22px 24px; border-color: var(--gold-soft); background: var(--gold-soft); color: var(--gold); font-size: 17px; }
 .guar b { color: var(--gold); }
 .shield { flex: none; width: 56px; height: 56px; border-radius: 50%; border: 1px solid var(--accent-text); display: grid; place-items: center; font-weight: 800; font-size: 20px; color: var(--accent-text); }
@@ -360,11 +380,11 @@ footer .credits a { color: var(--muted); }
 .final-cta .hero-cta { justify-content: center; position: relative; }
 
 @media (max-width: 1080px) {
-  .prices { grid-template-columns: repeat(2, 1fr); }
   .voyage { grid-template-columns: repeat(3, 1fr); }
   .voyage .wk.final { grid-column: span 3; }
 }
 @media (max-width: 900px) {
+  .prices { grid-template-columns: 1fr; }
   .sales-hero > .wrap, .journey, .turning { grid-template-columns: 1fr; }
   .sales-hero { padding-top: 112px; min-height: 0; }
   .badge-portrait { max-width: 240px; order: -1; }
