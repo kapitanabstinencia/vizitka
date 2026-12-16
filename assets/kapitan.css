@@ -662,6 +662,9 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .club .ctc a:hover { color: var(--accent-text); }
 .kraj { border-top: 1px solid var(--line); }
 .kraj:last-of-type { border-bottom: 1px solid var(--line); }
+.faq { max-width: 860px; }
+.faq p { margin: 0 4px 24px; color: var(--muted); font-size: 17px; line-height: 1.6; max-width: 720px; }
+.faq .kraj > summary { font-size: clamp(17px, .6vw + 14px, 20px); font-weight: 700; }
 .kraj > summary { list-style: none; cursor: pointer; padding: 22px 4px; display: flex; justify-content: space-between; align-items: center; gap: 16px; font-weight: 800; font-size: clamp(19px, 1vw + 14px, 24px); }
 .kraj > summary::-webkit-details-marker { display: none; }
 .kraj > summary > span:first-child { flex: 1; }
