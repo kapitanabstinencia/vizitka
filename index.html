@@ -21,7 +21,7 @@
 <link rel="apple-touch-icon" href="obrazky/apple-touch-icon.png">
 <meta name="theme-color" content="#0A0B0D">
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="assets/kapitan.css?v=59">
+<link rel="stylesheet" href="assets/kapitan.css?v=62">
 <link rel="stylesheet" href="assets/premium.css?v=4">
 </head>
 <body>
@@ -77,7 +77,7 @@
         <a class="btn btn-primary" href="#zlava">Chcem byť medzi prvými 30
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
-        <button class="btn" type="button" data-buy="webinar">Úvodný webinár zadarmo</button>
+        <button class="btn btn-zlata" type="button" data-lekcia>🎁 Prvá lekcia zadarmo</button>
       </div>
       <p class="hero-note mono muted reveal" style="--i:4">Alkohol, drogy, hry, porno… závislosť je jedna · Anonymne · Liečbu nenahrádzame, dopĺňame ju</p>
     </div>
@@ -114,8 +114,8 @@
 <section id="poznas">
   <div class="wrap test">
     <div class="section-head center wide">
-      <p class="darcek-pruh reveal" id="test"><span aria-hidden="true">🎁</span> Darček zdarma: prvá lekcia výzvy</p>
-      <h2 class="reveal" style="--i:1">Sprav si test. <em>Dostaneš darček zdarma</em></h2>
+      <p class="darcek-pruh reveal" id="test">Test · 2 minúty · anonymne</p>
+      <h2 class="reveal" style="--i:1">Sprav si test. <em>Zisti, kde naozaj stojíš</em></h2>
       <p class="lead reveal" style="--i:2">Odškrtni, čo platí pre teba.<br>Nikto to nevidí a nikam sa to neposiela.</p>
     </div>
     <div class="test-list reveal">
@@ -129,7 +129,7 @@
       <label class="test-row"><input type="checkbox"><span>Potrebuješ čoraz viac, aby si to cítil, alebo ťa naopak zloží oveľa menej ako kedysi?</span></label>
       <label class="test-row"><input type="checkbox"><span>Keď si nedáš, trasú sa ti ruky, potíš sa alebo si nervózny?</span></label>
     </div>
-    <p class="test-sipka" id="testSipka" style="text-align:center;margin:18px 0 0;color:var(--muted);font-size:15px">↓ Výsledok a darček sa ukážu hneď tu pod otázkami</p>
+    <p class="test-sipka" id="testSipka" style="text-align:center;margin:18px 0 0;color:var(--muted);font-size:15px">↓ Výsledok sa ukáže hneď tu pod otázkami</p>
     <div class="test-result" id="testResult" aria-live="polite"></div>
   </div>
   <script>
@@ -140,11 +140,12 @@
       ['Toto už nie je len občas.', 'Si presne tam, kde som bol ja, keď som tvrdil, že to mám pod kontrolou. Dobrá správa je, že sa z toho dá vyjsť a nemusíš čakať, kým padneš na dno.'],
       ['Je čas niečo s tým robiť.', 'Takto som to mal ja tesne pred liečením a viem, aké je to ťažké. Nie si v tom sám. Ak ti je telesne zle, keď nepiješ, poraď sa najprv s lekárom, kontakty nájdeš na stránke <a href="pomoc.html">Pomoc</a>.']
     ];
+    window.vytvorLekciu = function () {
     var gift = document.createElement('div');
     gift.className = 'gift';
     gift.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1.5S9 8 12 8c3 0 6-.5 6-1.5S14 4 12 8z"/></svg>' +
-      '<div><b>Darček pre teba</b><span>Pošlem ti zadarmo prvú lekciu výzvy „Prvý krok: Priznať si pravdu“. Výsledok testu sa nikam neposiela.</span></div>' +
-      '<form class="gift-form" id="darcekForm" method="POST" action="https://d8bc249c.sibforms.com/serve/MUIFAJC0-bl7v2M_hwCVSi6mMPUGd4pDq5YnWa0uLI3CAAq9SZNfjNrvjHvBsq_WKDhdtSofhKQPWj0eKX29Pigf5osixwgU72IUk54tTUfSjyizDxWN0SdPgBBws_6xgfq4LUoKk-zP2iDQvIDOFRoegc77rd3N8FHpYyMSrxL2cF9813IMDydbTvkUIHjCPP9rF8wtiYSMN2gRPQ==">' +
+      '<div><b>Urob prvý krok</b><span>Pošlem ti zadarmo prvú lekciu výzvy „Prvý krok: Priznať si pravdu“. Výsledok testu sa nikam neposiela.</span></div>' +
+      '<form class="gift-form" method="POST" action="https://d8bc249c.sibforms.com/serve/MUIFAJC0-bl7v2M_hwCVSi6mMPUGd4pDq5YnWa0uLI3CAAq9SZNfjNrvjHvBsq_WKDhdtSofhKQPWj0eKX29Pigf5osixwgU72IUk54tTUfSjyizDxWN0SdPgBBws_6xgfq4LUoKk-zP2iDQvIDOFRoegc77rd3N8FHpYyMSrxL2cF9813IMDydbTvkUIHjCPP9rF8wtiYSMN2gRPQ==">' +
       '<input type="email" name="EMAIL" placeholder="tvoj@email.sk" aria-label="Tvoj e-mail" autocomplete="email" required>' +
       '<button class="btn btn-primary" type="submit">Pošli mi lekciu</button>' +
       '<label class="check gift-check"><input type="checkbox" required><span>Súhlasím so zaslaním lekcie a so spracovaním e-mailu podľa <a href="ochrana-udajov.html">zásad ochrany osobných údajov</a>.</span></label>' +
@@ -162,6 +163,9 @@
         })
         .catch(function () { HTMLFormElement.prototype.submit.call(f); });
     });
+    return gift;
+    };
+    var gift = window.vytvorLekciu();
     function upd() {
       var n = box.querySelectorAll('input:checked').length;
       if (!n) { box.querySelectorAll('.test-row').forEach(function (l) { l.classList.remove('on'); }); out.innerHTML = ''; out.classList.remove('on'); return; }
@@ -331,21 +335,48 @@
       <p class="eyebrow reveal">Balíky</p>
       <h2 class="reveal" style="--i:1">Vyber si cestu k svojej zmene</h2>
     </div>
-    <p class="promo-strip reveal">Začíname čoskoro · prvých 30 ľudí má zľavu 30% na všetky platené balíky</p>
-    <div class="prices" id="priceCards"></div>
-    <div class="card vip-pas reveal">
-      <div class="vl"><span class="chip">★ Osobné vedenie · len 5 miest naraz</span>
-        <h3>VIP: celú výzvu ťa vediem osobne ja</h3>
-        <p>Všetko z PRO a k tomu 12 osobných konzultácií, každý týždeň jedna, a prioritný kontakt v dohodnutých hodinách. Pre toho, kto chce mať Kapitána po boku celú cestu.</p></div>
-      <div class="vr"><div class="va">1 290 €</div><small>alebo 12 × 112,90 € · po webinári 1 090 €</small>
-        <button type="button" class="btn" data-buy="vip">Chcem ísť s tebou</button></div>
+    <p class="promo-strip reveal">Začíname čoskoro · prvých 30 ľudí má zľavu 30% na Základ, PRO aj VIP</p>
+    <p class="bal-sk reveal">Sám, vlastným tempom</p>
+    <div class="prices dve" id="priceCards"></div>
+    <div class="card webinar-pas reveal">
+      <div><b>Ešte sa nevieš rozhodnúť?</b> <span class="muted">Vyskúšaj prvú lekciu zadarmo. Pošlem ti ju hneď na e-mail a uvidíš, ako výzva vyzerá.</span></div>
+      <button class="btn small btn-zlata" type="button" data-lekcia>🎁 Prvá lekcia zadarmo</button>
+    </div>
+
+    <p class="bal-sk reveal">Osobne so mnou</p>
+    <div class="card start-pas reveal"><span class="mono">Štartovacia cena</span> Do 31. marca 2027 je sedenie za 60 € namiesto 80 €. Na oplátku ťa po sedení poprosím o krátku spätnú väzbu.</div>
+    <div class="prices dve">
+      <article class="card price reveal">
+        <span class="chip" style="align-self:flex-start">Pre závislého</span>
+        <h3>Osobná konzultácia</h3><p class="desc">Keď ťa chytil ťah, keď si zrecidivoval, keď nevieš, kde a ako začať, alebo nevieš, čo ďalej po liečení.</p>
+        <ul><li><span>60 minút cez video, anonymne</span></li><li><span>vopred krátky dotazník, aby sme nestrácali čas</span></li><li><span>po sedení e-mail s 3 až 5 krokmi na najbližšie dni</span></li><li><span>keď do 7 dní prejdeš na VIP, cenu sedenia ti odpočítam</span></li></ul>
+        <div class="bal-mini"><div><span>1 sedenie</span><b>60 €</b><small><s>80 €</s></small></div><div><span>Balík 4</span><b>220 €</b><small class="us">ušetríš 20 €</small></div><div class="top"><span>Balík 10</span><b>540 €</b><small class="us">10. zadarmo</small></div></div>
+        <a class="btn" href="prihlaska.html?zaujem=konzultacia">Chcem konzultáciu</a>
+      </article>
+      <article class="card price reveal" style="--i:1">
+        <span class="chip" style="align-self:flex-start">Pre blízkych</span>
+        <h3>Konzultácia pre blízkych</h3><p class="desc">Pre mamu, partnera alebo deti človeka, ktorý pije, berie či hrá.</p>
+        <ul><li><span>ako sa s ním rozprávať, aby to nebola hádka</span></li><li><span>čo nerobiť, aby si mu nepomáhal piť</span></li><li><span>ako sa postarať aj o seba</span></li><li><span>zhrnutie e-mailom a kontakty na pomoc v tvojom okolí</span></li></ul>
+        <div class="bal-mini"><div><span>1 sedenie</span><b>60 €</b><small><s>80 €</s></small></div><div><span>Balík 4</span><b>220 €</b><small class="us">ušetríš 20 €</small></div><div class="top"><span>Balík 10</span><b>540 €</b><small class="us">10. zadarmo</small></div></div>
+        <a class="btn" href="prihlaska.html?zaujem=konzultacia&amp;pre=blizkeho">Chcem poradiť</a>
+      </article>
+    </div>
+
+    <p class="bal-sk reveal" style="color:var(--gold)">★ Celú cestu so mnou</p>
+    <div class="card vip-velky reveal">
+      <div class="vl"><span class="chip">★ VIP vedenie · len 5 miest naraz</span>
+        <h3>Celú výzvu ťa vediem <em>osobne ja</em></h3>
+        <p>Tri mesiace nie si na to sám. VIP nie je pre každého, preto mi najprv pošleš prihlášku. Prečítam si ju osobne a ozvem sa ti s podmienkami.</p>
+        <ul><li><span>všetko z PRO: doživotný prístup a <b>denná spätná väzba na denník</b></span></li><li><span><b>12 osobných sedení</b>, každý týždeň jedno</span></li><li><span>plán na mieru na prvom sedení</span></li><li><span>medzi sedeniami mi píšeš, <b>odpoviem raz týždenne</b>, aj hlasovou správou</span></li><li><span>pred každým sedením si prejdem tvoj denník</span></li><li><span><b>2 sedenia pre tvojich blízkych</b>, aby ti doma rozumeli</span></li><li><span>kontrolné sedenie mesiac po výzve</span></li></ul></div>
+      <div class="vr"><div class="va">Len po prihláške</div><small>Ozvem sa ti do pár dní e-mailom</small>
+        <a class="btn btn-primary" href="prihlaska.html?zaujem=vip">Prihlás sa</a></div>
     </div>
     <div class="card zdarma-pas reveal">
       <div><b>Nemáš teraz na to peniaze?</b> <span class="muted">Nevadí. Prvú lekciu ti dám zadarmo a na stránke Pomoc nájdeš kluby abstinentov aj liečebne, ktoré platí poisťovňa.</span></div>
-      <div class="tl"><a class="btn small" href="#test">Prvá lekcia zadarmo</a><a class="btn small" href="pomoc.html">Pomoc zadarmo</a></div>
+      <div class="tl"><button class="btn small btn-zlata" type="button" data-lekcia>🎁 Prvá lekcia zadarmo</button><a class="btn small" href="pomoc.html">Pomoc zadarmo</a></div>
     </div>
     <div class="card guar reveal">
-      <div><b>14-dňová garancia</b> vrátenia peňazí na všetky balíky, bez otázok. Pri VIP sa odpočíta 98 € za každú konzultáciu, ktorá už prebehla.</div>
+      <div><b>14-dňová garancia</b> vrátenia peňazí na všetky balíky, bez otázok. Pri VIP sa odpočítajú sedenia, ktoré už prebehli.</div>
     </div>
     <p class="disclaimer">Výzva nenahrádza lekársku ani psychologickú liečbu. Ak ti je po tom, čo prestaneš piť, telesne veľmi zle, poraď sa s lekárom. Kontakty na odbornú pomoc nájdeš na stránke <a href="pomoc.html">Pomoc</a>.</p>
   </div>
@@ -403,10 +434,10 @@
     <div class="card reveal">
       <p class="eyebrow">Sloboda je voľba</p>
       <h2>Ak chceš mať istotu pred každým krokom,<br><em>tak žiadny neurobíš.</em></h2>
-      <p class="lead" style="margin:0 auto 32px;position:relative">Prvý krok je najťažší, tak ho urob dnes. Začni webinárom zadarmo alebo rovno výzvou, prvých 30 ľudí má zľavu 30%.</p>
+      <p class="lead" style="margin:0 auto 32px;position:relative">Prvý krok je najťažší, tak ho urob dnes. Začni prvou lekciou zadarmo alebo rovno výzvou, prvých 30 ľudí má zľavu 30%.</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="#zlava">Chcem byť medzi prvými 30</a>
-        <button class="btn" type="button" data-buy="webinar">Úvodný webinár zadarmo</button>
+        <button class="btn btn-zlata" type="button" data-lekcia>🎁 Prvá lekcia zadarmo</button>
       </div>
     </div>
   </div>
@@ -450,10 +481,10 @@
   var PRICES = [
     { id: "webinar", tag: "Zadarmo", name: "Úvodný webinár", desc: "Môj osobný príbeh, prehľad celej metódy a priestor na tvoje otázky.", items: ["cca 60 minút · live alebo záznam", "online, anonymne v skupine", "žiadna platba, žiadny záväzok"], amt: "0 €", cta: "Chcem webinár zadarmo" },
     { id: "zaklad", tag: "Samoštúdium", name: "Základná výzva", desc: "Celý program, ak chceš ísť sám a vlastným tempom.", items: ["12 + 1 týždňov: videá, PDF, úlohy", "krízový plán, spôsoby odmietania a zoznam rizikových potravín", "denník s otázkou na každý deň", "prístup na 4 mesiace", "na PRO môžeš kedykoľvek prejsť doplatením rozdielu"], no: ["bez spätnej väzby a komunity"], amt: "49 €", cta: "Idem po svojom" },
-    { id: "pro", tag: "Najčastejšia voľba", name: "PRO výzva", desc: "Celý program plus podpora, aby si na to nebol sám.", items: ["všetko zo Základnej výzvy", "<b>doživotný prístup</b> k celej výzve", "<b>spätná väzba na tvoj denník</b>", "uzavretá komunita + online A-klub", "body za úlohy → zľava na osobnú konzultáciu"], amt: "119 €", inst: "alebo 2 × 62,50 €", cta: "Chcem nový život", pro: true },
+    { id: "pro", tag: "Najčastejšia voľba", name: "PRO výzva", desc: "Celý program plus podpora, aby si na to nebol sám.", items: ["všetko zo Základnej výzvy", "<b>doživotný prístup</b> k celej výzve", "<b>spätná väzba na tvoj denník</b> každý deň", "uzavretá komunita + online A-klub"], amt: "119 €", inst: "alebo 2 × 62,50 €", cta: "Chcem nový život", pro: true },
     { id: "vip", tag: "Osobné vedenie", name: "VIP vedenie", desc: "Celú výzvu ťa vediem osobne ja.", items: ["všetko z PRO", "12 osobných konzultácií, každý týždeň jedna", "prioritný kontakt v dohodnutých hodinách", "len 5 miest naraz"], amt: "1 290 €", inst: "alebo 12 × 112,90 €<br>po webinári 1 090 €", cta: "Chcem ísť s tebou" },
   ];
-  $('#priceCards').innerHTML = PRICES.filter(function (p) { return p.id !== 'vip'; }).map(function (p, i) {
+  $('#priceCards').innerHTML = PRICES.filter(function (p) { return p.id === 'zaklad' || p.id === 'pro'; }).map(function (p, i) {
     return '<article class="card price reveal' + (p.pro ? ' pro' : '') + '" style="--i:' + i + '">' +
       '<span class="chip ' + (p.pro ? 'accent' : '') + '" style="align-self:flex-start">' + p.tag + '</span>' +
       '<h3>' + p.name + '</h3><p class="desc">' + p.desc + '</p>' +
@@ -562,27 +593,30 @@
   new IntersectionObserver(function (e) { vHero = e[0].isIntersecting; upd(); }).observe(hero);
   new IntersectionObserver(function (e) { vBal = e[0].isIntersecting; upd(); }).observe(bal);
 })();
-// pri teste sa „Chcem začať“ zmení na „Chcem darček“ a vedie k výsledku a formuláru, nie k balíkom
+// okno „Prvá lekcia zadarmo“ (tlačidlá data-lekcia a odkaz #lekcia)
 (function () {
-  var test = document.getElementById('poznas'), out = document.getElementById('testResult'), sipka = document.getElementById('testSipka');
-  var tl = [document.getElementById('mSticky'), document.querySelector('.topbar .cta-top')].filter(Boolean);
-  if (!test || !out || !('IntersectionObserver' in window)) return;
-  tl.forEach(function (b) {
-    b.addEventListener('click', function (e) {
-      if (!b.classList.contains('darcek')) return;
-      e.preventDefault();
-      var ciel = out.classList.contains('on') ? out.querySelector('.gift') : document.getElementById('test');
-      if (ciel) ciel.scrollIntoView({ behavior: 'smooth', block: out.classList.contains('on') ? 'center' : 'start' });
-    });
-  });
-  new IntersectionObserver(function (e) {
-    var pri = e[0].isIntersecting;
-    tl.forEach(function (b) {
-      b.classList.toggle('darcek', pri);
-      b.textContent = pri ? '🎁 Chcem darček' : 'Chcem začať';
-      b.setAttribute('href', pri ? '#test' : '#baliky');
-    });
-  }, { rootMargin: '-30% 0px -30% 0px' }).observe(test);
+  var m = document.getElementById('modal'), pred = null;
+  function zavri() { m.hidden = true; m.innerHTML = ''; document.removeEventListener('keydown', esc); if (pred) pred.focus(); }
+  function esc(e) { if (e.key === 'Escape') zavri(); }
+  window.otvorLekciu = function () {
+    if (!window.vytvorLekciu) return;
+    pred = document.activeElement;
+    m.innerHTML = '<div class="card lekcia-okno" role="dialog" aria-modal="true" aria-labelledby="lkT"><p class="eyebrow" style="margin:0">Zadarmo · hneď na e-mail</p><h2 id="lkT">Prvá lekcia výzvy</h2><p class="muted" style="margin:0">Pošlem ti lekciu „Prvý krok: Priznať si pravdu“. Príde ti do pár minút a môžeš začať hneď dnes.</p></div>';
+    var k = m.firstChild; k.appendChild(window.vytvorLekciu());
+    k.insertAdjacentHTML('beforeend', '<div class="row-end"><button type="button" class="btn small" id="lkZavri">Zavrieť</button></div>');
+    m.hidden = false;
+    document.getElementById('lkZavri').onclick = zavri;
+    m.onclick = function (e) { if (e.target === m) zavri(); };
+    document.addEventListener('keydown', esc);
+    var inp = m.querySelector('input[type=email]'); if (inp) inp.focus();
+  };
+  document.addEventListener('click', function (e) { if (e.target.closest('[data-lekcia]')) { e.preventDefault(); window.otvorLekciu(); } });
+  if (location.hash === '#lekcia') setTimeout(window.otvorLekciu, 400);
+})();
+// po vyplnení testu sa skryje šípka „Výsledok sa ukáže…“ (horné tlačidlo ostáva vždy „Chcem začať“)
+(function () {
+  var out = document.getElementById('testResult'), sipka = document.getElementById('testSipka');
+  if (!out) return;
   new MutationObserver(function () { if (sipka) sipka.style.display = out.classList.contains('on') ? 'none' : ''; }).observe(out, { attributes: true, attributeFilter: ['class'] });
 })();
 </script>

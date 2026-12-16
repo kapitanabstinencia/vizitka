@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prihláška na osobné vedenie · Kapitán Abstinencia</title>
+<meta name="description" content="Prihláška na VIP vedenie alebo osobnú konzultáciu s Kapitánom Abstinencia.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="obrazky/ikonka-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="obrazky/ikonka-192.png">
+<link rel="apple-touch-icon" href="obrazky/apple-touch-icon.png">
+<meta name="theme-color" content="#0A0B0D">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="assets/kapitan.css?v=62">
+</head>
+<body>
+
+<header class="topbar solid">
+  <div class="wrap">
+    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><img src="obrazky/kapitan-odznak.webp" alt=""></span>Kapitán Abstinencia</a>
+    <nav class="nav" id="nav" aria-label="Hlavné menu">
+      <a href="vizitka.html">Môj príbeh</a>
+      <a href="./#vyzva">Výzva</a>
+      <a href="pomoc.html">Pomoc</a>
+      <a href="clenska.html">Členská sekcia</a>
+      <a class="nav-cta" href="./#baliky">Chcem začať</a>
+    </nav>
+    <button class="btn small menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+  </div>
+</header>
+
+<main>
+  <section style="padding-top:clamp(48px,7vw,96px)">
+    <div class="wrap prihl">
+      <div class="section-head">
+        <p class="eyebrow">Osobné vedenie · len 5 miest naraz</p>
+        <h1>Prihláška na VIP alebo osobnú konzultáciu</h1>
+        <p class="lead">S každým, s kým pracujem osobne, chcem ísť naplno. Preto si najprv prečítam tvoju prihlášku a do pár dní sa ti ozvem e-mailom. Odpovedz úprimne, nikto iný ju neuvidí.</p>
+      </div>
+      <form class="card prihl-form" id="prForm" novalidate>
+        <fieldset><legend>1. O čo máš záujem?</legend><div class="volby tri"><label class="volba"><input type="radio" name="zaujem" value="vip"><span><b>VIP vedenie</b><small>celú výzvu ideme spolu, osobne</small></span></label><label class="volba"><input type="radio" name="zaujem" value="konzultacia"><span><b>Osobná konzultácia</b><small>jedno sedenie, keď potrebuješ poradiť</small></span></label><label class="volba"><input type="radio" name="zaujem" value="neviem"><span><b>Ešte neviem</b><small>poraď mi, čo sa mi hodí</small></span></label></div></fieldset>
+        <fieldset><legend>2. Pre koho hľadáš pomoc?</legend><div class="volby"><label class="volba"><input type="radio" name="pre_koho" value="seba"><span>Pre seba</span></label><label class="volba"><input type="radio" name="pre_koho" value="blizkeho"><span>Pre blízkeho človeka</span></label></div></fieldset>
+        <fieldset><legend>3. S čím máš problém? <small>môžeš označiť viac</small></legend><div class="volby"><label class="volba"><input type="checkbox" name="s_cim" value="alkohol"><span>Alkohol</span></label><label class="volba"><input type="checkbox" name="s_cim" value="drogy"><span>Drogy</span></label><label class="volba"><input type="checkbox" name="s_cim" value="gambling"><span>Gambling</span></label><label class="volba"><input type="checkbox" name="s_cim" value="ine"><span>Iné</span></label></div><input type="text" class="ine-pole" id="prCimIne" maxlength="200" hidden placeholder="Napíš, s čím"></fieldset>
+        <label class="field" for="prDlho">4. Ako dlho to trvá?<input type="text" id="prDlho" maxlength="300" placeholder="napr. asi 8 rokov, posledné 2 roky denne"></label>
+        <label class="field" for="prNaposledy">5. Kedy si si dal naposledy?<input type="text" id="prNaposledy" maxlength="300" placeholder="napr. včera, pred mesiacom, 40 dní nič"></label>
+        <fieldset><legend>6. Už si skúšal prestať? A ako? <small>môžeš označiť viac</small></legend><div class="volby"><label class="volba"><input type="checkbox" name="skusal" value="nic"><span>Zatiaľ nie</span></label><label class="volba"><input type="checkbox" name="skusal" value="sam"><span>Sám, vlastnou vôľou</span></label><label class="volba"><input type="checkbox" name="skusal" value="liecba"><span>Liečba alebo liečebňa</span></label><label class="volba"><input type="checkbox" name="skusal" value="kluby"><span>Kluby abstinentov alebo AA</span></label><label class="volba"><input type="checkbox" name="skusal" value="psycholog"><span>Psychológ alebo psychiater</span></label><label class="volba"><input type="checkbox" name="skusal" value="ine"><span>Iné</span></label></div><input type="text" class="ine-pole" id="prSkusalIne" maxlength="200" hidden placeholder="Napíš, čo si skúšal"></fieldset>
+        <label class="field" for="prPreco">7. Prečo práve teraz? Čo sa stalo?<textarea id="prPreco" maxlength="3000" required placeholder="Pokojne vlastnými slovami, koľko chceš."></textarea></label>
+        <fieldset><legend>8. Si pripravený zbaviť sa toho raz a navždy a urobiť pre to všetko?</legend><div class="volby"><label class="volba"><input type="radio" name="pripraveny" value="urcite"><span>Áno, určite</span></label><label class="volba"><input type="radio" name="pripraveny" value="mozno"><span>Možno</span></label><label class="volba"><input type="radio" name="pripraveny" value="neviem"><span>Neviem</span></label><label class="volba"><input type="radio" name="pripraveny" value="musim"><span>Musím, nemám na výber</span></label></div></fieldset>
+        <div class="prihl-kontakt">
+          <label class="field" for="prMeno">Meno alebo prezývka<input type="text" id="prMeno" maxlength="100" required autocomplete="nickname"></label>
+          <label class="field" for="prMail">E-mail<input type="email" id="prMail" maxlength="200" required autocomplete="email" placeholder="tvoj@email.sk"></label>
+        </div>
+        <input type="text" id="prPasca" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+        <label class="check"><input type="checkbox" id="prSuhlas"><span>Výslovne súhlasím so spracovaním údajov z prihlášky vrátane údajov o závislosti a zdraví, aby mi Kapitán mohol odpovedať. Viac v <a href="ochrana-udajov.html">zásadách ochrany osobných údajov</a>.</span></label>
+        <p class="mono" id="prChyba" hidden style="color:var(--accent-text);margin:0"></p>
+        <button class="btn btn-primary" type="submit" id="prOdoslat">Odoslať prihlášku</button>
+        <p class="nt">Prihláška ťa k ničomu nezaväzuje. Nie som psychológ ani terapeut. Ak ti je teraz veľmi zle, volaj Linku dôvery Nezábudka <b>0800 800 566</b> alebo <b>112</b>.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand"><div class="sign">Kapitán Abstinencia · Sloboda je voľba.</div><div class="foot-social"><a href="https://www.instagram.com/kapitan_abstinencia/" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg></a><a href="https://www.facebook.com/profile.php?id=61595688814332" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg></a><a href="https://www.youtube.com/@kapitan_abstinencia" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9 5 3-5 3z"/></svg></a><a href="https://www.tiktok.com/@kapitan_abstinencia" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.5 2.5 2.5 4.5 5 4.5"/></svg></a></div></div>
+      <nav class="foot-links" aria-label="Odkazy v päte"><a href="./">Úvod</a><a href="vizitka.html">Môj príbeh</a><a href="pomoc.html">Pomoc</a><a href="mailto:kapitanabstinencia@gmail.com">Napíš Kapitánovi</a></nav>
+    </div>
+    <div class="foot-priv"><a href="ochrana-udajov.html">Ochrana osobných údajov</a></div>
+  </div>
+</footer>
+
+<script data-goatcounter="https://kapitanabstinencia.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="assets/kapitan.js?v=49"></script>
+<script>
+(function () {
+  var API = 'https://asguqfkmidmebwnitkdl.supabase.co', KEY = 'sb_publishable_63OW-uNoThhcVRXfaFuG2g_Wz9RAQsI';
+  var f = document.getElementById('prForm'), chyba = document.getElementById('prChyba'), btn = document.getElementById('prOdoslat');
+  var z = new URLSearchParams(location.search).get('zaujem');
+  if (z) { var r = f.querySelector('input[name=zaujem][value="' + z + '"]'); if (r) r.checked = true; }
+  var pk = new URLSearchParams(location.search).get('pre');
+  if (pk) { var r2 = f.querySelector('input[name=pre_koho][value="' + pk + '"]'); if (r2) r2.checked = true; }
+  function jedno(n) { var x = f.querySelector('input[name=' + n + ']:checked'); return x ? x.value : ''; }
+  function viac(n) { return [].map.call(f.querySelectorAll('input[name=' + n + ']:checked'), function (x) { return x.value; }); }
+  function hodnota(id) { return document.getElementById(id).value.trim(); }
+  function ine(n, id) { var ch = f.querySelector('input[name=' + n + '][value=ine]'), p = document.getElementById(id); ch.addEventListener('change', function () { p.hidden = !ch.checked; if (ch.checked) p.focus(); }); }
+  ine('s_cim', 'prCimIne'); ine('skusal', 'prSkusalIne');
+  f.addEventListener('change', function (e) { var t = e.target; if (t.name !== 'skusal' || !t.checked) return;
+    [].forEach.call(f.querySelectorAll('input[name=skusal]'), function (x) { if (t.value === 'nic' ? x !== t : x.value === 'nic') x.checked = false; });
+    document.getElementById('prSkusalIne').hidden = !f.querySelector('input[name=skusal][value=ine]').checked; });
+  function zle(t) { chyba.textContent = t; chyba.hidden = false; }
+  f.addEventListener('submit', function (e) {
+    e.preventDefault(); chyba.hidden = true;
+    if (hodnota('prPasca')) return;
+    var d = { zaujem: jedno('zaujem'), pre_koho: jedno('pre_koho'), s_cim: viac('s_cim'), s_cim_ine: hodnota('prCimIne'), ako_dlho: hodnota('prDlho'), naposledy: hodnota('prNaposledy'),
+      skusal: viac('skusal'), skusal_ine: hodnota('prSkusalIne'), preco_teraz: hodnota('prPreco'), pripraveny: jedno('pripraveny'), meno: hodnota('prMeno'), email: hodnota('prMail') };
+    if (!d.zaujem || !d.pre_koho || !d.pripraveny) return zle('Odpovedz prosím aj na otázky 1, 2 a 8.');
+    if (!d.preco_teraz) return zle('Napíš prosím aspoň pár slov k otázke 7.');
+    if (!f.querySelector('input[name=s_cim][value=ine]').checked) d.s_cim_ine = '';
+    if (!f.querySelector('input[name=skusal][value=ine]').checked) d.skusal_ine = '';
+    if (!d.meno || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)) return zle('Doplň meno alebo prezývku a správny e-mail.');
+    if (!document.getElementById('prSuhlas').checked) return zle('Bez súhlasu ti neviem odpovedať.');
+    btn.disabled = true; btn.textContent = 'Odosielam…';
+    fetch(API + '/rest/v1/prihlasky', { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(d) })
+      .then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        f.innerHTML = '<div class="lc-top"><h2 style="margin:0">Ďakujem, prihláška prišla</h2></div><p style="margin:0">Prečítam si ju osobne a do pár dní ti napíšem na <b>' + KA.esc(d.email) + '</b>. Pozri aj do priečinka Spam alebo Promo akcie.</p><p style="margin:0">Už teraz si urobil prvý krok. <em>Sloboda je voľba.</em></p>';
+        window.scrollTo({ top: f.getBoundingClientRect().top + scrollY - 120, behavior: 'smooth' });
+      })
+      .catch(function () { btn.disabled = false; btn.textContent = 'Odoslať prihlášku'; zle('Prihlášku sa nepodarilo odoslať. Skús to o chvíľu znova alebo mi napíš na kapitanabstinencia@gmail.com.'); });
+  });
+})();
+</script>
+</body>
+</html>

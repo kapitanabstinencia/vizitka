@@ -6,7 +6,7 @@
   var POZOR = /nechcem žiť|nechcem zit|zabiť sa|zabit sa|samovra|ublížiť si|ublizit si|skonč(iť|ím) so životom|skoncit so zivotom|nemá zmysel žiť|nema zmysel zit|napil|recidív|recidiv|zlyhal/i;
   var STAV = { alert: ['Pozor', 'crit'], smutny: ['Klesá nálada', 'warn'], inactive: ['Nepíše 3+ dni', 'warn'], missed: ['Vynechal deň', ''], nezacal: ['Ešte nezačal', ''], ok: ['Aktívny', 'ok'] };
   var PORADIE = ['alert', 'smutny', 'inactive', 'missed', 'nezacal', 'ok'];
-  var NADPIS = { prehlad: 'Kto potrebuje postrčiť', denniky: 'Čaká na tvoju odpoveď', clenovia: 'Členovia' };
+  var NADPIS = { prehlad: 'Kto potrebuje postrčiť', denniky: 'Čaká na tvoju odpoveď', clenovia: 'Členovia', prihlasky: 'Prihlášky na osobné vedenie' };
   var C = [], filter = null, vybrany = null, tab = 'prehlad';
 
   var odtien = function (h) { return Math.round((Math.min(Math.max(h, 1), 10) - 1) * 130 / 9); };
@@ -61,6 +61,51 @@
   }
   // Návrhy od AI: N = uložené návrhy (vidí ich len Kapitán), BEZI = práve sa píšu
   var N = {}, BEZI = {}, CHYBA_NAVRHOV = false;
+  // prihlášky na VIP a konzultácie z prihlaska.html
+  var P = [];
+  var PR_TXT = { vip: 'VIP vedenie', konzultacia: 'Osobná konzultácia', neviem: 'Ešte nevie', seba: 'pre seba', blizkeho: 'pre blízkeho',
+    ano: 'Áno, ide do toho', poradit: 'Chce sa najprv poradiť', zatial_nie: 'Zatiaľ nie', alkohol: 'alkohol', drogy: 'drogy', gambling: 'gambling', ine: 'iné',
+    nic: 'zatiaľ neskúšal', sam: 'sám', liecba: 'liečba', kluby: 'kluby / AA', psycholog: 'psychológ' };
+  var PRIPR = { urcite: 'Áno, určite', mozno: 'Možno', neviem: 'Neviem', musim: 'Musí, nemá na výber' };
+  function ineTxt(zoz, ine) { return (zoz || []).map(function (v) { return v === 'ine' && ine ? 'iné: ' + esc(ine) : prt(v); }).join(', '); }
+  function prt(v) { return esc(PR_TXT[v] || v); }
+  function renderPrihlasky() {
+    var el = $('#prZoznam');
+    if (!P.length) { el.innerHTML = '<div class="card" style="padding:28px"><p style="margin:0">Zatiaľ žiadna prihláška. Odkaz na ňu je <a href="prihlaska.html">kapitanabstinencia.sk/prihlaska.html</a>.</p></div>'; return; }
+    el.innerHTML = P.map(function (p, i) {
+      var riadok = function (o, t) { return t ? '<div><div class="muted">' + o + '</div><div style="white-space:pre-wrap">' + t + '</div></div>' : ''; };
+      return '<article class="card pr-karta' + (p.vybavene ? ' pr-hotova' : '') + '">' +
+        '<div class="pr-hlava"><div><b>' + esc(p.meno) + '</b> <span class="muted">' + esc(p.email) + '</span></div>' +
+        '<span class="chip' + (p.vybavene ? '' : ' accent') + '">' + (p.vybavene ? 'Vybavená' : 'Nová') + '</span></div>' +
+        '<div class="muted" style="font-size:14px">' + new Date(p.vytvorene).toLocaleString('sk-SK') + ' · ' + prt(p.zaujem) + ' · ' + prt(p.pre_koho) + '</div>' +
+        '<div class="pr-telo">' +
+        riadok('S čím', ineTxt(p.s_cim, p.s_cim_ine)) + riadok('Ako dlho', esc(p.ako_dlho)) + riadok('Naposledy', esc(p.naposledy)) +
+        riadok('Čo skúšal', ineTxt(p.skusal, p.skusal_ine)) + riadok('Prečo práve teraz', esc(p.preco_teraz)) +
+        riadok('Čo chce mať o 3 mesiace inak', esc(p.o_3_mesiace || '')) + riadok('Investovať čas aj peniaze', p.investovat ? prt(p.investovat) : '') + riadok('Pripravený zbaviť sa toho navždy', esc(PRIPR[p.pripraveny] || p.pripraveny || '')) + '</div>' +
+        '<div class="row-end" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end">' +
+        '<a class="btn small" href="mailto:' + encodeURIComponent(p.email) + '?subject=' + encodeURIComponent('Tvoja prihláška ku Kapitánovi') + '">Odpísať e-mailom</a>' +
+        '<button type="button" class="btn small" data-prz="' + i + '">Zmazať</button>' +
+        '<button type="button" class="btn small' + (p.vybavene ? '' : ' btn-primary') + '" data-pr="' + i + '">' + (p.vybavene ? 'Vrátiť medzi nové' : 'Označiť ako vybavenú') + '</button></div></article>';
+    }).join('');
+    $$('[data-prz]').forEach(function (b) {
+      b.onclick = function () {
+        var p = P[+b.dataset.prz];
+        if (!confirm('Naozaj natrvalo zmazať prihlášku od ' + p.meno + '? Nedá sa to vrátiť.')) return;
+        b.disabled = true;
+        CLEN.db('prihlasky?id=eq.' + p.id, { method: 'DELETE' })
+          .then(function () { P = P.filter(function (x) { return x !== p; }); render(); toast('Prihláška je zmazaná'); })
+          .catch(function () { b.disabled = false; toast('Nepodarilo sa zmazať. Skús to znova.'); });
+      };
+    });
+    $$('[data-pr]').forEach(function (b) {
+      b.onclick = function () {
+        var p = P[+b.dataset.pr], nove = !p.vybavene; b.disabled = true;
+        CLEN.db('prihlasky?id=eq.' + p.id, { method: 'PATCH', body: JSON.stringify({ vybavene: nove }) })
+          .then(function () { p.vybavene = nove; render(); })
+          .catch(function () { b.disabled = false; toast('Nepodarilo sa uložiť. Skús to znova.'); });
+      };
+    });
+  }
   var KRIZA = '<b>Pozor, môže ísť o krízu.</b> Zváž, či sa mu neozveš aj osobne. Kontakty sú v návrhu.';
   function kluc(c, z) { return c.id + ':' + z.den; }
   function aktualny(c, z) { var n = N[kluc(c, z)]; return n && n.zdroj === String(z.text || '').trim().slice(0, 10000) ? n : null; }
@@ -213,7 +258,9 @@
     np.hidden = !cakajuce; np.textContent = cakajuce; var mp = $('#menuPocet'); if (mp) { mp.hidden = !cakajuce; mp.textContent = cakajuce; }
     if (tab === 'prehlad') renderPrehlad();
     else if (tab === 'denniky') renderDenniky();
+    else if (tab === 'prihlasky') renderPrihlasky();
     else renderClenovia();
+    var nov = P.filter(function (p) { return !p.vybavene; }).length, pp = $('#prPocet'); pp.hidden = !nov; pp.textContent = nov;
     $$('[data-navrh]').forEach(function (b) {
       b.onclick = function () {
         var box = b.closest('.entry'), clen = C[+box.dataset.clen], den = +box.dataset.den, ta = box.querySelector('textarea');
@@ -254,6 +301,7 @@
         (x || []).forEach(function (n) { N[n.user_id + ':' + n.den] = n; });
       }).catch(function () {}).then(function () { render(); autoNavrhy(); });
       CLEN.pouzivatel(r).then(function (u) { CLEN.zapamataj(u.email, true); CLEN.prepinac('prehlad'); }).catch(function () {});
+      CLEN.db('prihlasky?select=*&order=vytvorene.desc').then(function (x) { P = x || []; render(); }).catch(function () {});
       window.addEventListener('hashchange', prepniTab);
       prepniTab();
     });
