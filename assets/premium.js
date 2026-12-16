@@ -21,7 +21,8 @@
     live.className = 'prem-live';
     live.setAttribute('aria-label', 'Ako dlho abstinujem');
     live.innerHTML = '<span class="dot" aria-hidden="true"></span><span>Triezvy už</span> <span><b class="r"></b> rokov</span> · <span><b class="d"></b> dní</span> · <span><b class="h"></b> h</span> · <span><b class="m"></b> min</span> · <span><b class="s"></b> s</span>';
-    note.parentNode.insertBefore(live, note.nextSibling);
+    var za = hero.querySelector('.hero-blizki') || note;
+    za.parentNode.insertBefore(live, za.nextSibling);
     var el = {}; ['r', 'd', 'h', 'm', 's'].forEach(function (k) { el[k] = live.querySelector('b.' + k); });
     var tik = function () {
       var now = new Date(), r = now.getFullYear() - OD.getFullYear();
