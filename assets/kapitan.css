@@ -1157,6 +1157,3 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .hero-blizki { margin: 18px 0 0; font-size: 16px; color: var(--muted); }
 .hero-blizki a { color: var(--text); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
 .hero-blizki a:hover { color: var(--accent); }
-.nav a.nav-box { border: 1px solid var(--line-strong, rgba(255,255,255,.22)); border-radius: 999px; padding: 8px 16px; color: var(--text); }
-.nav a.nav-box:hover { border-color: var(--accent); }
-@media (max-width: 900px) { .nav a.nav-box { border: 0; padding: 0; } }
