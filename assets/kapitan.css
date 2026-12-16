@@ -132,7 +132,7 @@ p { margin: 0 0 16px; }
   color: var(--muted); text-decoration: none; font-weight: 600; font-size: 14px;
   padding: 10px 12px; border-radius: 999px; transition: color .15s, background-color .15s;
 }
-.nav a:hover, .nav a[aria-current="page"] { color: var(--text); background: var(--surface-2); }
+.nav a:hover, .nav a[aria-current="page"] { color: var(--text); background: rgba(255, 255, 255, .045); }
 .topbar .btn { min-height: 44px; padding: 10px 20px; font-size: 14px; }
 .menu-toggle { display: none; }
 
