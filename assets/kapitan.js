@@ -151,17 +151,29 @@
   if (!go()) window.addEventListener('load', go);
 })();
 
-// Mobil: balík, ktorý je práve v strede obrazovky, sa jemne zväčší
+// Mobil: karta sa plynulo zväčšuje, ako sa posúva do stredu (všetky riadky s cenami)
 (function () {
-  if (!('IntersectionObserver' in window) || !window.matchMedia('(max-width: 700px)').matches) return;
-  var start = function () {
-    var box = document.querySelector('.prices'); if (!box || !box.querySelector('.price')) return false;
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { e.target.classList.toggle('active', e.intersectionRatio > .6); });
-    }, { root: box, threshold: [0, .6, 1] });
-    box.querySelectorAll('.price').forEach(function (c) { io.observe(c); });
+  var mq = window.matchMedia('(max-width: 700px)');
+  var boxy = [];
+  function prepocitaj(box) {
+    var r = box.getBoundingClientRect(), stred = r.left + r.width / 2;
+    box.querySelectorAll('.price').forEach(function (c) {
+      var cr = c.getBoundingClientRect();
+      var k = mq.matches ? Math.min(1, Math.abs(cr.left + cr.width / 2 - stred) / cr.width) : 0;
+      c.style.setProperty('--k', k.toFixed(3));
+    });
+  }
+  function start() {
+    boxy = [].slice.call(document.querySelectorAll('.prices')).filter(function (b) { return b.querySelector('.price'); });
+    if (!boxy.length) return false;
+    boxy.forEach(function (box) {
+      var cak = false;
+      box.addEventListener('scroll', function () { if (cak) return; cak = true; requestAnimationFrame(function () { cak = false; prepocitaj(box); }); }, { passive: true });
+      prepocitaj(box);
+    });
+    window.addEventListener('resize', function () { boxy.forEach(prepocitaj); });
     return true;
-  };
+  }
   if (!start()) window.addEventListener('load', start);
 })();
 

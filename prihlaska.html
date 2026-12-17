@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prihláška na osobné vedenie · Kapitán Abstinencia</title>
-<meta name="description" content="Prihláška na VIP vedenie alebo osobnú konzultáciu s Kapitánom Abstinencia.">
+<meta name="description" content="Prihláška na VIP vedenie alebo online konzultáciu s Kapitánom Abstinencia.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="96x96" href="obrazky/ikonka-96.png">
@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="obrazky/apple-touch-icon.png">
 <meta name="theme-color" content="#0A0B0D">
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="assets/kapitan.css?v=65">
+<link rel="stylesheet" href="assets/kapitan.css?v=66">
 </head>
 <body>
 
@@ -36,11 +36,11 @@
     <div class="wrap prihl">
       <div class="section-head">
         <p class="eyebrow">Osobné vedenie · len 5 miest naraz</p>
-        <h1>Prihláška na VIP alebo osobnú konzultáciu</h1>
+        <h1>Prihláška na VIP alebo online konzultáciu</h1>
         <p class="lead">S každým, s kým pracujem osobne, chcem ísť naplno. Preto si najprv prečítam tvoju prihlášku a do pár dní sa ti ozvem e-mailom. Odpovedz úprimne, nikto iný ju neuvidí.</p>
       </div>
       <form class="card prihl-form" id="prForm" novalidate>
-        <fieldset><legend>1. O čo máš záujem?</legend><div class="volby tri"><label class="volba"><input type="radio" name="zaujem" value="vip"><span><b>VIP vedenie</b><small>celú výzvu ideme spolu, osobne</small></span></label><label class="volba"><input type="radio" name="zaujem" value="konzultacia"><span><b>Osobná konzultácia</b><small>jedno sedenie, keď potrebuješ poradiť</small></span></label><label class="volba"><input type="radio" name="zaujem" value="neviem"><span><b>Ešte neviem</b><small>poraď mi, čo sa mi hodí</small></span></label></div></fieldset>
+        <fieldset><legend>1. O čo máš záujem?</legend><div class="volby tri"><label class="volba"><input type="radio" name="zaujem" value="vip"><span><b>VIP vedenie</b><small>celú výzvu ideme spolu, online</small></span></label><label class="volba"><input type="radio" name="zaujem" value="konzultacia"><span><b>Online konzultácia</b><small>sedenie cez video, keď potrebuješ poradiť</small></span></label><label class="volba"><input type="radio" name="zaujem" value="neviem"><span><b>Ešte neviem</b><small>poraď mi, čo sa mi hodí</small></span></label></div></fieldset>
         <fieldset><legend>2. Pre koho hľadáš pomoc?</legend><div class="volby"><label class="volba"><input type="radio" name="pre_koho" value="seba"><span>Pre seba</span></label><label class="volba"><input type="radio" name="pre_koho" value="blizkeho"><span>Pre blízkeho človeka</span></label></div></fieldset>
         <fieldset><legend>3. S čím máš problém? <small>môžeš označiť viac</small></legend><div class="volby"><label class="volba"><input type="checkbox" name="s_cim" value="alkohol"><span>Alkohol</span></label><label class="volba"><input type="checkbox" name="s_cim" value="drogy"><span>Drogy</span></label><label class="volba"><input type="checkbox" name="s_cim" value="gambling"><span>Gambling</span></label><label class="volba"><input type="checkbox" name="s_cim" value="ine"><span>Iné</span></label></div><input type="text" class="ine-pole" id="prCimIne" maxlength="200" hidden placeholder="Napíš, s čím"></fieldset>
         <label class="field" for="prDlho">4. Ako dlho to trvá?<input type="text" id="prDlho" maxlength="300" placeholder="napr. asi 8 rokov, posledné 2 roky denne"></label>
@@ -73,7 +73,7 @@
 </footer>
 
 <script data-goatcounter="https://kapitanabstinencia.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<script src="assets/kapitan.js?v=49"></script>
+<script src="assets/kapitan.js?v=50"></script>
 <script>
 (function () {
   var API = 'https://asguqfkmidmebwnitkdl.supabase.co', KEY = 'sb_publishable_63OW-uNoThhcVRXfaFuG2g_Wz9RAQsI';
@@ -82,6 +82,9 @@
   if (z) { var r = f.querySelector('input[name=zaujem][value="' + z + '"]'); if (r) r.checked = true; }
   var pk = new URLSearchParams(location.search).get('pre');
   if (pk) { var r2 = f.querySelector('input[name=pre_koho][value="' + pk + '"]'); if (r2) r2.checked = true; }
+  var BAL = { '1': '1 sedenie (60 €)', '4': 'Balík 4 sedení (220 €)', '10': 'Balík 10 sedení (540 €)' };
+  var bal = BAL[new URLSearchParams(location.search).get('balik')] || '';
+  if (bal) { var bp = document.createElement('p'); bp.className = 'prihl-balik'; bp.textContent = 'Vybral si: ' + bal + '. Platí sa až po tom, čo sa ti ozvem.'; f.querySelector('fieldset').after(bp); }
   function jedno(n) { var x = f.querySelector('input[name=' + n + ']:checked'); return x ? x.value : ''; }
   function viac(n) { return [].map.call(f.querySelectorAll('input[name=' + n + ']:checked'), function (x) { return x.value; }); }
   function hodnota(id) { return document.getElementById(id).value.trim(); }
@@ -98,6 +101,7 @@
       skusal: viac('skusal'), skusal_ine: hodnota('prSkusalIne'), preco_teraz: hodnota('prPreco'), pripraveny: jedno('pripraveny'), meno: hodnota('prMeno'), email: hodnota('prMail') };
     if (!d.zaujem || !d.pre_koho || !d.pripraveny) return zle('Odpovedz prosím aj na otázky 1, 2 a 8.');
     if (!d.preco_teraz) return zle('Napíš prosím aspoň pár slov k otázke 7.');
+    if (bal && d.zaujem === 'konzultacia') d.preco_teraz = '[' + bal + '] ' + d.preco_teraz;
     if (!f.querySelector('input[name=s_cim][value=ine]').checked) d.s_cim_ine = '';
     if (!f.querySelector('input[name=skusal][value=ine]').checked) d.skusal_ine = '';
     if (!d.meno || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)) return zle('Doplň meno alebo prezývku a správny e-mail.');

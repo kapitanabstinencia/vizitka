@@ -63,7 +63,7 @@
   var N = {}, BEZI = {}, CHYBA_NAVRHOV = false;
   // prihlášky na VIP a konzultácie z prihlaska.html
   var P = [];
-  var PR_TXT = { vip: 'VIP vedenie', konzultacia: 'Osobná konzultácia', neviem: 'Ešte nevie', seba: 'pre seba', blizkeho: 'pre blízkeho',
+  var PR_TXT = { vip: 'VIP vedenie', konzultacia: 'Online konzultácia', neviem: 'Ešte nevie', seba: 'pre seba', blizkeho: 'pre blízkeho',
     ano: 'Áno, ide do toho', poradit: 'Chce sa najprv poradiť', zatial_nie: 'Zatiaľ nie', alkohol: 'alkohol', drogy: 'drogy', gambling: 'gambling', ine: 'iné',
     nic: 'zatiaľ neskúšal', sam: 'sám', liecba: 'liečba', kluby: 'kluby / AA', psycholog: 'psychológ' };
   var PRIPR = { urcite: 'Áno, určite', mozno: 'Možno', neviem: 'Neviem', musim: 'Musí, nemá na výber' };
