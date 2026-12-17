@@ -55,7 +55,7 @@
         </div>
         <input type="text" id="prPasca" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
         <label class="check"><input type="checkbox" id="prSuhlas"><span><span class="pov" aria-hidden="true">*</span> Výslovne súhlasím so spracovaním údajov z prihlášky vrátane údajov o závislosti a zdraví, aby mi Kapitán mohol odpovedať. Viac v <a href="ochrana-udajov.html">zásadách ochrany osobných údajov</a>.</span></label>
-        <p class="mono" id="prChyba" hidden style="color:var(--accent-text);margin:0"></p>
+        <p id="prChyba" hidden style="color:var(--text);background:rgba(239,93,103,.14);border:1px solid var(--accent-text);border-radius:12px;padding:12px 14px;margin:0;font-weight:700"></p>
         <button class="btn btn-primary" type="submit" id="prOdoslat">Odoslať prihlášku</button>
         <p class="nt">Prihláška ťa k ničomu nezaväzuje. Nie som psychológ ani terapeut. Ak ti je teraz veľmi zle, volaj Linku dôvery Nezábudka <b>0800 800 566</b> alebo <b>112</b>.</p>
       </form>
@@ -96,7 +96,7 @@
   f.addEventListener('change', function (e) { var t = e.target; if (t.name !== 'skusal' || !t.checked) return;
     [].forEach.call(f.querySelectorAll('input[name=skusal]'), function (x) { if (t.value === 'nic' ? x !== t : x.value === 'nic') x.checked = false; });
     document.getElementById('prSkusalIne').hidden = !f.querySelector('input[name=skusal][value=ine]').checked; });
-  function zle(t) { chyba.textContent = t; chyba.hidden = false; }
+  function zle(t) { chyba.textContent = '⚠️ ' + t; chyba.hidden = false; chyba.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
   f.addEventListener('submit', function (e) {
     e.preventDefault(); chyba.hidden = true;
     if (hodnota('prPasca')) return;
