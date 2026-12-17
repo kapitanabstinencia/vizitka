@@ -189,21 +189,5 @@
       if (!anim) { anim = true; requestAnimationFrame(loop); }
     }, { passive: false });
 
-    /* --- 6. Tlačidlá sa „prilepia“ k myši, balíky sa nakláňajú --- */
-    document.addEventListener('pointermove', function (e) {
-      var b = e.target.closest && e.target.closest('.btn');
-      if (b) {
-        var r = b.getBoundingClientRect();
-        b.style.transform = 'translate(' + ((e.clientX - r.left - r.width / 2) * 0.06).toFixed(1) + 'px,' + ((e.clientY - r.top - r.height / 2) * 0.1).toFixed(1) + 'px)';
-        b.onpointerleave = function () { b.style.transform = ''; };
-      }
-      var c = e.target.closest && e.target.closest('.price');
-      if (c) {
-        var cr = c.getBoundingClientRect();
-        var rx = ((e.clientY - cr.top) / cr.height - 0.5) * -3, ry = ((e.clientX - cr.left) / cr.width - 0.5) * 3;
-        c.style.transform = 'perspective(900px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateY(-4px)';
-        c.onpointerleave = function () { c.style.transform = ''; };
-      }
-    }, { passive: true });
   }
 })();

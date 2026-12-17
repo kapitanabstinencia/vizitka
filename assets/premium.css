@@ -49,7 +49,7 @@
   background: linear-gradient(to bottom, #241a1c, var(--surface) 45%) padding-box, conic-gradient(from var(--prem-uhol), rgba(216,177,60,.35), var(--gold) 12%, #fff3c9 18%, var(--gold) 24%, rgba(216,177,60,.35) 45%, rgba(216,177,60,.35)) border-box;
   border: 2px solid transparent; animation: prem-obeh 6s linear infinite; box-shadow: 0 30px 80px -30px rgba(216,177,60,.35); }
 @keyframes prem-obeh { to { --prem-uhol: 360deg; } }
-.prem .price { transition: transform .5s cubic-bezier(.16,1,.3,1), box-shadow .5s; transform-style: preserve-3d; }
+.prem .price { transition: transform .4s cubic-bezier(.16,1,.3,1), box-shadow .4s; }
 
 /* Pokojná verzia pre ľudí s vypnutými animáciami */
 @media (prefers-reduced-motion: reduce) {
