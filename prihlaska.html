@@ -118,7 +118,12 @@
     fetch(API + '/rest/v1/prihlasky', { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(d) })
       .then(function (r) {
         if (!r.ok) throw new Error(r.status);
-        f.innerHTML = '<div class="lc-top"><h2 style="margin:0">Ďakujem, prihláška prišla</h2></div><p style="margin:0">Prečítam si ju osobne a do pár dní ti napíšem na <b>' + KA.esc(d.email) + '</b>. Pozri aj do priečinka Spam alebo Promo akcie.</p><p style="margin:0">Už teraz si urobil prvý krok. <em>Sloboda je voľba.</em></p>';
+        var KAL = { seba: 'https://calendar.app.google/ciqyanKhYJ38hQsL8', blizkeho: 'https://calendar.app.google/ciqyanKhYJ38hQsL8' };
+        if (d.zaujem === 'konzultacia') {
+          f.innerHTML = '<div class="lc-top"><h2 style="margin:0">Ďakujem, prihláška prišla</h2></div><p style="margin:0">Teraz si vyber termín, ktorý ti vyhovuje. Sedenie trvá 50 minút cez Google Meet a odkaz ti príde e-mailom hneď po rezervácii.</p><p style="margin:0"><a class="btn btn-primary" href="' + KAL[d.pre_koho] + '" target="_blank" rel="noopener">📅 Vyber si termín</a></p><p style="margin:0;font-size:14px;color:var(--muted)">Prihlášku si prečítam ešte pred sedením. Keby ti žiadny termín nesedel, napíš mi na <b>kapitanabstinencia@gmail.com</b> a nájdeme iný.</p>';
+        } else {
+          f.innerHTML = '<div class="lc-top"><h2 style="margin:0">Ďakujem, prihláška prišla</h2></div><p style="margin:0">Prečítam si ju osobne a do pár dní ti napíšem na <b>' + KA.esc(d.email) + '</b>. Pozri aj do priečinka Spam alebo Promo akcie.</p><p style="margin:0">Už teraz si urobil prvý krok. <em>Sloboda je voľba.</em></p>';
+        }
         window.scrollTo({ top: f.getBoundingClientRect().top + scrollY - 120, behavior: 'smooth' });
       })
       .catch(function () { btn.disabled = false; btn.textContent = 'Odoslať prihlášku'; zle('Prihlášku sa nepodarilo odoslať. Skús to o chvíľu znova alebo mi napíš na kapitanabstinencia@gmail.com.'); });
