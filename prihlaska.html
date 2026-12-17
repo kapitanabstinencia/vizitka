@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="obrazky/apple-touch-icon.png">
 <meta name="theme-color" content="#0A0B0D">
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="assets/kapitan.css?v=69">
+<link rel="stylesheet" href="assets/kapitan.css?v=70">
 </head>
 <body>
 
@@ -96,7 +96,16 @@
   f.addEventListener('change', function (e) { var t = e.target; if (t.name !== 'skusal' || !t.checked) return;
     [].forEach.call(f.querySelectorAll('input[name=skusal]'), function (x) { if (t.value === 'nic' ? x !== t : x.value === 'nic') x.checked = false; });
     document.getElementById('prSkusalIne').hidden = !f.querySelector('input[name=skusal][value=ine]').checked; });
-  function zle(t) { chyba.textContent = '⚠️ ' + t; chyba.hidden = false; chyba.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+  function zle(t, ktore) {
+    chyba.textContent = '⚠️ ' + t; chyba.hidden = false;
+    var ot = f.querySelectorAll(':scope > fieldset, :scope > label.field');
+    ot.forEach(function (o) { o.classList.remove('chyba-otazka'); });
+    var prva = null;
+    (ktore || []).forEach(function (n) { var o = ot[n - 1]; if (o) { o.classList.add('chyba-otazka'); prva = prva || o; } });
+    (prva || chyba).scrollIntoView({ block: 'center' });
+  }
+  f.addEventListener('change', function (e) { var o = e.target.closest('.chyba-otazka'); if (o) o.classList.remove('chyba-otazka'); });
+  f.addEventListener('input', function (e) { var o = e.target.closest('.chyba-otazka'); if (o) o.classList.remove('chyba-otazka'); });
   f.addEventListener('submit', function (e) {
     e.preventDefault(); chyba.hidden = true;
     if (hodnota('prPasca')) return;
@@ -108,7 +117,7 @@
     if (vip && !d.ako_dlho) ch.push(4); if (vip && !d.naposledy) ch.push(5);
     if ((vip && !d.skusal.length) || (ine('skusal') && !d.skusal_ine)) ch.push(6);
     if (!d.preco_teraz) ch.push(7); if (!d.pripraveny) ch.push(8);
-    if (ch.length) return zle((ch.length > 1 ? 'Odpovedz prosím ešte na otázky ' : 'Odpovedz prosím ešte na otázku ') + ch.join(', ') + (vip ? '. Pri VIP potrebujem odpoveď na všetko.' : '.'));
+    if (ch.length) return zle((ch.length > 1 ? 'Odpovedz prosím ešte na otázky ' : 'Odpovedz prosím ešte na otázku ') + ch.join(', ') + (vip ? '. Pri VIP potrebujem odpoveď na všetko.' : '.'), ch);
     if (bal && d.zaujem === 'konzultacia') d.preco_teraz = '[' + bal + '] ' + d.preco_teraz;
     if (!f.querySelector('input[name=s_cim][value=ine]').checked) d.s_cim_ine = '';
     if (!f.querySelector('input[name=skusal][value=ine]').checked) d.skusal_ine = '';
