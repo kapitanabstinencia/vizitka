@@ -6,7 +6,7 @@
   var POZOR = /nechcem žiť|nechcem zit|zabiť sa|zabit sa|samovra|ublížiť si|ublizit si|skonč(iť|ím) so životom|skoncit so zivotom|nemá zmysel žiť|nema zmysel zit|napil|recidív|recidiv|zlyhal/i;
   var STAV = { alert: ['Pozor', 'crit'], smutny: ['Klesá nálada', 'warn'], inactive: ['Nepíše 3+ dni', 'warn'], missed: ['Vynechal deň', ''], nezacal: ['Ešte nezačal', ''], ok: ['Aktívny', 'ok'] };
   var PORADIE = ['alert', 'smutny', 'inactive', 'missed', 'nezacal', 'ok'];
-  var NADPIS = { prehlad: 'Kto potrebuje postrčiť', denniky: 'Čaká na tvoju odpoveď', clenovia: 'Členovia', prihlasky: 'Prihlášky na osobné vedenie' };
+  var NADPIS = { prehlad: 'Kto potrebuje postrčiť', denniky: 'Čaká na tvoju odpoveď', clenovia: 'Členovia', prihlasky: 'Prihlášky' };
   var C = [], filter = null, vybrany = null, tab = 'prehlad';
 
   var odtien = function (h) { return Math.round((Math.min(Math.max(h, 1), 10) - 1) * 130 / 9); };
@@ -83,7 +83,7 @@
         riadok('Čo skúšal', ineTxt(p.skusal, p.skusal_ine)) + riadok('Prečo práve teraz', esc(p.preco_teraz)) +
         riadok('Čo chce mať o 3 mesiace inak', esc(p.o_3_mesiace || '')) + riadok('Investovať čas aj peniaze', p.investovat ? prt(p.investovat) : '') + riadok('Pripravený zbaviť sa toho navždy', esc(PRIPR[p.pripraveny] || p.pripraveny || '')) + '</div>' +
         '<div class="row-end" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end">' +
-        '<a class="btn small" href="mailto:' + encodeURIComponent(p.email) + '?subject=' + encodeURIComponent('Tvoja prihláška ku Kapitánovi') + '">Odpísať e-mailom</a>' +
+        '<a class="btn small" target="_blank" rel="noopener" href="https://mail.google.com/mail/?authuser=kapitanabstinencia@gmail.com&view=cm&fs=1&to=' + encodeURIComponent(p.email) + '&su=' + encodeURIComponent('Tvoja prihláška ku Kapitánovi') + '">Odpísať v Gmaili</a>' +
         '<button type="button" class="btn small" data-prz="' + i + '">Zmazať</button>' +
         '<button type="button" class="btn small' + (p.vybavene ? '' : ' btn-primary') + '" data-pr="' + i + '">' + (p.vybavene ? 'Vrátiť medzi nové' : 'Označiť ako vybavenú') + '</button></div></article>';
     }).join('');
