@@ -1171,3 +1171,10 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
   .bal-mini b { font-size: 19px; }
   .bal-mini small { font-size: 10.5px; line-height: 1.25; }
 }
+.price .pribeh { margin: 2px 0 14px; padding: 14px 16px; border-left: 2px solid var(--accent-text); background: rgba(255, 255, 255, .025); border-radius: 0 10px 10px 0; font-size: 15.5px; line-height: 1.6; color: var(--text); font-style: italic; }
+@media (max-width: 700px) {
+  .price:has(.pribeh) { display: flex; flex-direction: column; }
+  .price .pribeh { font-size: 14px; line-height: 1.55; padding: 12px 13px; margin: 0 0 12px; }
+  .price:has(.pribeh) .bal-mini { margin-top: auto; }
+  .price:has(.pribeh) .btn { margin-top: 12px; }
+}
