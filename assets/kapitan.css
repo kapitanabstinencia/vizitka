@@ -1178,3 +1178,8 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
   .price:has(.pribeh) .bal-mini { margin-top: auto; }
   .price:has(.pribeh) .btn { margin-top: 12px; }
 }
+.pov { color: var(--accent-text); font-weight: 800; margin-left: 3px; }
+.pov-vip { display: none; }
+.je-vip .pov-vip { display: inline; }
+.pov-pozn { margin: 0 0 4px; font-size: 14px; color: var(--muted); }
+.check .pov { margin: 0 2px 0 0; }
