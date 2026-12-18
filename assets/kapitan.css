@@ -1211,3 +1211,7 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 @keyframes motto-beh { to { transform: translateX(calc(-50% - 16px)); } }
 @media (prefers-reduced-motion: reduce) { .motto-bezi ul { animation: none; flex-wrap: wrap; justify-content: center; width: auto; } .motto-bezi li[aria-hidden] { display: none; } .motto-bezi { -webkit-mask-image: none; mask-image: none; } }
 .motto-bezi li::before { content: "✦"; color: var(--accent-text); font-size: .75em; }
+.bal-mini:has(.vyb) > a:not(.vyb) { border-color: var(--line-strong); background: none; }
+.bal-mini:has(.vyb) > a:not(.vyb) span { color: var(--muted); }
+.bal-mini > a.vyb { border-color: var(--accent-text); background: var(--accent-soft); }
+.bal-mini > a.vyb span { color: var(--accent-text); }

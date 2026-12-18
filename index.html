@@ -21,7 +21,7 @@
 <link rel="apple-touch-icon" href="obrazky/apple-touch-icon.png">
 <meta name="theme-color" content="#0A0B0D">
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="assets/kapitan.css?v=73">
+<link rel="stylesheet" href="assets/kapitan.css?v=74">
 <link rel="stylesheet" href="assets/premium.css?v=6">
 </head>
 <body>
@@ -715,6 +715,24 @@
     t[t.length - 1].after(b);
   });
 })();
+</script>
+<script>
+/* cenové políčka: klik vyberie balík, tlačidlo pod nimi otvorí prihlášku s ním */
+[].forEach.call(document.querySelectorAll(".price .bal-mini"), function (m) {
+  var btn = m.parentNode.querySelector(".btn"), txt = btn.textContent;
+  [].forEach.call(m.querySelectorAll("a"), function (a) {
+    a.setAttribute("role", "button");
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      vyber(a);
+    });
+  });
+  function vyber(a) {
+    [].forEach.call(m.querySelectorAll("a"), function (x) { x.classList.toggle("vyb", x === a); x.setAttribute("aria-pressed", x === a ? "true" : "false"); });
+    btn.href = a.href; btn.textContent = txt + " · " + a.querySelector("span").textContent;
+  }
+  vyber(m.querySelector("a.top") || m.querySelector("a"));
+});
 </script>
 </body>
 </html>

@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="obrazky/apple-touch-icon.png">
 <meta name="theme-color" content="#0A0B0D">
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="assets/kapitan.css?v=73">
+<link rel="stylesheet" href="assets/kapitan.css?v=74">
 </head>
 <body>
 
@@ -80,14 +80,14 @@
   var f = document.getElementById('prForm'), chyba = document.getElementById('prChyba'), btn = document.getElementById('prOdoslat');
   var z = new URLSearchParams(location.search).get('zaujem');
   if (z) { var r = f.querySelector('input[name=zaujem][value="' + z + '"]'); if (r) r.checked = true; }
-  function vipRezim() { f.classList.toggle('je-vip', jedno('zaujem') === 'vip'); }
+  function vipRezim() { f.classList.toggle('je-vip', jedno('zaujem') === 'vip'); var bp = f.querySelector('.prihl-balik'); if (bp) bp.hidden = jedno('zaujem') !== 'konzultacia'; }
   f.addEventListener('change', vipRezim); vipRezim();
   var pk = new URLSearchParams(location.search).get('pre');
   if (pk) { var r2 = f.querySelector('input[name=pre_koho][value="' + pk + '"]'); if (r2) r2.checked = true; }
   vipRezim();
   var BAL = { '1': '1 sedenie (60 €)', '4': 'Balík 4 sedení (220 €)', '10': 'Balík 10 sedení (540 €)' };
   var bal = BAL[new URLSearchParams(location.search).get('balik')] || '';
-  if (bal) { var bp = document.createElement('p'); bp.className = 'prihl-balik'; bp.textContent = 'Vybral si: ' + bal + '. Platí sa až po tom, čo sa ti ozvem.'; f.querySelector('fieldset').after(bp); }
+  if (bal) { var bp = document.createElement('p'); bp.className = 'prihl-balik'; bp.textContent = 'Vybral si: ' + bal + '. Platí sa až po tom, čo sa ti ozvem.'; f.querySelector('fieldset').after(bp); vipRezim(); }
   function jedno(n) { var x = f.querySelector('input[name=' + n + ']:checked'); return x ? x.value : ''; }
   function viac(n) { return [].map.call(f.querySelectorAll('input[name=' + n + ']:checked'), function (x) { return x.value; }); }
   function hodnota(id) { return document.getElementById(id).value.trim(); }
