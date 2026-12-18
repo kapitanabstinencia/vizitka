@@ -270,6 +270,8 @@ footer .credits a { color: var(--muted); }
 .sales-hero .lead { margin-bottom: 36px; }
 .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 .hero-note { margin-top: 18px; font-size: 13px; }
+.len-mob { display: none; }
+@media (max-width: 560px) { .len-mob { display: inline; } }
 .badge-portrait { position: relative; width: 100%; aspect-ratio: 1; margin: 0; overflow: visible; }
 .badge-portrait::before { content: ""; position: absolute; inset: -12%; border-radius: 50%; z-index: -1; background: radial-gradient(closest-side, var(--accent-glow), transparent); }
 .badge-portrait img { width: 100%; height: 100%; object-fit: contain; clip-path: circle(46.6% at 50% 49.2%); }
