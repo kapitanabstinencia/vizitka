@@ -84,6 +84,7 @@
   f.addEventListener('change', vipRezim); vipRezim();
   var pk = new URLSearchParams(location.search).get('pre');
   if (pk) { var r2 = f.querySelector('input[name=pre_koho][value="' + pk + '"]'); if (r2) r2.checked = true; }
+  vipRezim();
   var BAL = { '1': '1 sedenie (60 €)', '4': 'Balík 4 sedení (220 €)', '10': 'Balík 10 sedení (540 €)' };
   var bal = BAL[new URLSearchParams(location.search).get('balik')] || '';
   if (bal) { var bp = document.createElement('p'); bp.className = 'prihl-balik'; bp.textContent = 'Vybral si: ' + bal + '. Platí sa až po tom, čo sa ti ozvem.'; f.querySelector('fieldset').after(bp); }
@@ -131,7 +132,9 @@
         var KAL = { seba: 'https://cal.com/kapitanabstinencia/online-konzultacia-s-kapitanom', blizkeho: 'https://cal.com/kapitanabstinencia/online-konzultacia-pre-blizkych' };
         var TERMINY = true;
         if (TERMINY && d.zaujem === 'konzultacia') {
-          f.innerHTML = '<div class="lc-top"><h2 style="margin:0">Ďakujem, prihláška prišla</h2></div><p style="margin:0">Teraz si vyber termín, ktorý ti vyhovuje. Sedenie trvá 50 minút cez Google Meet a odkaz ti príde e-mailom hneď po rezervácii.</p><p style="margin:0"><a class="btn btn-primary" href="' + KAL[d.pre_koho] + '" target="_blank" rel="noopener">📅 Vyber si termín</a></p><p style="margin:0;font-size:14px;color:var(--muted)">Prihlášku si prečítam ešte pred sedením. Keby ti žiadny termín nesedel, napíš mi na <b>kapitanabstinencia@gmail.com</b> a nájdeme iný.</p>';
+          f.innerHTML = '<div class="lc-top"><h2 style="margin:0">Ďakujem, prihláška prišla</h2></div><p style="margin:0">Teraz si vyber termín, ktorý ti vyhovuje. Sedenie trvá 50 minút cez Google Meet a odkaz ti príde e-mailom hneď po rezervácii.</p>' + (d.pre_koho === 'blizkeho' ? '<fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:700;margin-bottom:10px">S kým sa chceš rozprávať?</legend><div class="volby" id="prSKym"><label class="volba"><input type="radio" name="s_kym" value="Je mi to jedno" checked><span>Je mi to jedno</span></label><label class="volba"><input type="radio" name="s_kym" value="S Kapitánom"><span>S Kapitánom</span></label><label class="volba"><input type="radio" name="s_kym" value="S Kapitánovou mamou"><span>S Kapitánovou mamou</span></label></div><p style="margin:8px 0 0;font-size:14px;color:var(--muted)">Moja mama si tým prešla ako rodič. Vie, aké je to doma s niekým, kto pije alebo berie.</p></fieldset>' : '') + '<p style="margin:0"><a class="btn btn-primary" id="prTermin" href="' + KAL[d.pre_koho] + '" target="_blank" rel="noopener">📅 Vyber si termín</a></p><p style="margin:0;font-size:14px;color:var(--muted)">Prihlášku si prečítam ešte pred sedením. Keby ti žiadny termín nesedel, napíš mi na <b>kapitanabstinencia@gmail.com</b> a nájdeme iný.</p>';
+          var tl = document.getElementById('prTermin'), skv = document.getElementById('prSKym');
+          if (skv) { var nastav = function () { var v = skv.querySelector('input:checked').value; tl.href = KAL.blizkeho + '?notes=' + encodeURIComponent('Chcem sa rozprávať: ' + v); }; skv.addEventListener('change', nastav); nastav(); }
         } else {
           f.innerHTML = '<div class="lc-top"><h2 style="margin:0">Ďakujem, prihláška prišla</h2></div><p style="margin:0">Prečítam si ju osobne a do pár dní ti napíšem na <b>' + KA.esc(d.email) + '</b>. Pozri aj do priečinka Spam alebo Promo akcie.</p><p style="margin:0">Už teraz si urobil prvý krok. <em>Sloboda je voľba.</em></p>';
         }
