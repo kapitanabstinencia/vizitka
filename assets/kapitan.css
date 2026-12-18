@@ -1202,3 +1202,12 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
   .zbal .who:not(.otv) > p:not(.who-odkaz) ~ p:not(.who-odkaz) { display: none; }
   .who-viac { display: block; margin-top: 10px; padding: 0; background: none; border: 0; color: var(--accent-text); font: inherit; font-weight: 700; font-size: 14px; cursor: pointer; }
 }
+.motto-pas { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: clamp(36px, 5vw, 64px) 0; text-align: center; }
+.motto-pas p { margin: 0; font-size: clamp(32px, 4.4vw, 56px); font-weight: 800; letter-spacing: -.03em; line-height: 1.1; }
+.motto-pas p em { color: var(--accent-text); font-style: normal; }
+.motto-bezi { margin-top: 22px; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.motto-bezi ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 32px; width: max-content; animation: motto-beh 45s linear infinite; will-change: transform; }
+.motto-bezi li { display: inline-flex; align-items: center; gap: 14px; font-size: 17px; color: var(--muted); white-space: nowrap; }
+@keyframes motto-beh { to { transform: translateX(calc(-50% - 16px)); } }
+@media (prefers-reduced-motion: reduce) { .motto-bezi ul { animation: none; flex-wrap: wrap; justify-content: center; width: auto; } .motto-bezi li[aria-hidden] { display: none; } .motto-bezi { -webkit-mask-image: none; mask-image: none; } }
+.motto-bezi li::before { content: "✦"; color: var(--accent-text); font-size: .75em; }
