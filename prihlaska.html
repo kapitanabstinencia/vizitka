@@ -53,7 +53,6 @@
           <label class="field" for="prMeno"><span>Meno alebo prezývka<span class="pov" aria-hidden="true">*</span></span><input type="text" id="prMeno" maxlength="100" required autocomplete="nickname"></label>
           <label class="field" for="prMail"><span>E-mail<span class="pov" aria-hidden="true">*</span></span><input type="email" id="prMail" maxlength="200" required autocomplete="email" placeholder="tvoj@email.sk"></label>
         </div>
-        <input type="text" id="prPasca" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
         <label class="check"><input type="checkbox" id="prSuhlas"><span><span class="pov" aria-hidden="true">*</span> Výslovne súhlasím so spracovaním údajov z prihlášky vrátane údajov o závislosti a zdraví, aby mi Kapitán mohol odpovedať. Viac v <a href="ochrana-udajov.html">zásadách ochrany osobných údajov</a>.</span></label>
         <p id="prChyba" hidden style="color:var(--text);background:rgba(239,93,103,.14);border:1px solid var(--accent-text);border-radius:12px;padding:12px 14px;margin:0;font-weight:700"></p>
         <button class="btn btn-primary" type="submit" id="prOdoslat">Odoslať prihlášku</button>
@@ -106,10 +105,11 @@
   }
   f.addEventListener('change', function (e) { var o = e.target.closest('.chyba-otazka'); if (o) o.classList.remove('chyba-otazka'); });
   f.addEventListener('input', function (e) { var o = e.target.closest('.chyba-otazka'); if (o) o.classList.remove('chyba-otazka'); });
+  var nacitane = Date.now();
   window.addEventListener('pageshow', function (e) { if (e.persisted) location.reload(); });
   f.addEventListener('submit', function (e) {
     e.preventDefault(); chyba.hidden = true;
-    if (hodnota('prPasca')) return;
+    if (Date.now() - nacitane < 4000) return zle('Chvíľku počkaj a skús to znova.');
     var d = { zaujem: jedno('zaujem'), pre_koho: jedno('pre_koho'), s_cim: viac('s_cim'), s_cim_ine: hodnota('prCimIne'), ako_dlho: hodnota('prDlho'), naposledy: hodnota('prNaposledy'),
       skusal: viac('skusal'), skusal_ine: hodnota('prSkusalIne'), preco_teraz: hodnota('prPreco'), pripraveny: jedno('pripraveny'), meno: hodnota('prMeno'), email: hodnota('prMail') };
     var ch = [], vip = d.zaujem === 'vip', ine = function (n) { return f.querySelector('input[name=' + n + '][value=ine]').checked; };
@@ -129,7 +129,7 @@
       .then(function (r) {
         if (!r.ok) throw new Error(r.status);
         var KAL = { seba: 'https://cal.com/kapitanabstinencia/online-konzultacia-s-kapitanom', blizkeho: 'https://cal.com/kapitanabstinencia/online-konzultacia-pre-blizkych' };
-        var TERMINY = false; // kalendár s termínmi zatiaľ vypnutý
+        var TERMINY = true;
         if (TERMINY && d.zaujem === 'konzultacia') {
           f.innerHTML = '<div class="lc-top"><h2 style="margin:0">Ďakujem, prihláška prišla</h2></div><p style="margin:0">Teraz si vyber termín, ktorý ti vyhovuje. Sedenie trvá 50 minút cez Google Meet a odkaz ti príde e-mailom hneď po rezervácii.</p><p style="margin:0"><a class="btn btn-primary" href="' + KAL[d.pre_koho] + '" target="_blank" rel="noopener">📅 Vyber si termín</a></p><p style="margin:0;font-size:14px;color:var(--muted)">Prihlášku si prečítam ešte pred sedením. Keby ti žiadny termín nesedel, napíš mi na <b>kapitanabstinencia@gmail.com</b> a nájdeme iný.</p>';
         } else {
