@@ -106,6 +106,7 @@
   }
   f.addEventListener('change', function (e) { var o = e.target.closest('.chyba-otazka'); if (o) o.classList.remove('chyba-otazka'); });
   f.addEventListener('input', function (e) { var o = e.target.closest('.chyba-otazka'); if (o) o.classList.remove('chyba-otazka'); });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) location.reload(); });
   f.addEventListener('submit', function (e) {
     e.preventDefault(); chyba.hidden = true;
     if (hodnota('prPasca')) return;
@@ -134,6 +135,7 @@
         } else {
           f.innerHTML = '<div class="lc-top"><h2 style="margin:0">Ďakujem, prihláška prišla</h2></div><p style="margin:0">Prečítam si ju osobne a do pár dní ti napíšem na <b>' + KA.esc(d.email) + '</b>. Pozri aj do priečinka Spam alebo Promo akcie.</p><p style="margin:0">Už teraz si urobil prvý krok. <em>Sloboda je voľba.</em></p>';
         }
+        f.insertAdjacentHTML('beforeend', '<p style="margin:0"><a class="btn small" href="prihlaska.html">+ Poslať ďalšiu prihlášku</a></p><p style="margin:0;font-size:14px;color:var(--muted)">Napríklad keď chceš konzultáciu pre seba aj pre blízkeho človeka.</p>');
         window.scrollTo({ top: f.getBoundingClientRect().top + scrollY - 120, behavior: 'smooth' });
       })
       .catch(function () { btn.disabled = false; btn.textContent = 'Odoslať prihlášku'; zle('Prihlášku sa nepodarilo odoslať. Skús to o chvíľu znova alebo mi napíš na kapitanabstinencia@gmail.com.'); });
